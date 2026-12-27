@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- =================================================================
+       SEO TÉCNICO PRINCIPAL
+       Dica de migração (Next.js): mover estas metas para `metadata`
+       em `app/layout.tsx` e `app/page.tsx`.
+       ================================================================= -->
+  <title>Renda Exata — Calculadoras Financeiras Gratuitas e Sem Cadastro</title>
+  <meta
+    name="description"
+    content="Tome decisões financeiras com matemática real, sem planilhas complexas e sem cadastro. Simule amortização de financiamento vs. investimento, renda fixa líquida e preço teto de ações e FIIs."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rendaexata.com.br/" />
+
+  <!-- Favicon SVG leve (data URI — zero requisição extra) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M8 21l5-5 4 4 7-9' fill='none' stroke='%2310B981' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Open Graph (Compartilhamento em WhatsApp, LinkedIn, Pinterest, etc.) -->
+  <meta property="og:title" content="Renda Exata — Calculadoras Financeiras Gratuitas e Sem Cadastro" />
+  <meta
+    property="og:description"
+    content="Ferramentas financeiras rápidas e diretas ao ponto: simule amortização vs. investimento (SAC/Price e IR real), renda fixa líquida e preço teto de ações e FIIs."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rendaexata.com.br/" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Renda Exata" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Renda Exata — Calculadoras Financeiras Gratuitas" />
+  <meta
+    name="twitter:description"
+    content="Compare amortização de financiamento, investimentos de renda fixa e dividendos com matemática exata e sem exigir cadastro."
+  />
+
+  <!-- Schema Markup JSON-LD (WebSite) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Renda Exata",
+      "alternateName": "Renda Exata — Hub de Ferramentas Financeiras",
+      "url": "https://rendaexata.com.br/",
+      "inLanguage": "pt-BR",
+      "description": "Hub de micro-ferramentas financeiras gratuitas, rápidas e sem cadastro para tomada de decisão com matemática exata no Brasil."
+    }
+  </script>
+
+  <!-- Fonte Inter via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =================================================================
+       TAILWIND CSS VIA CDN (Prototipagem ágil)
+       Dica de migração (Next.js): remover este script e levar `theme.extend`
+       para `tailwind.config.ts` / `@theme` no CSS global.
+       ================================================================= -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0F172A',
+              accent: '#10B981',
+              'accent-hover': '#059669',
+            },
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08)',
+            featured: '0 1px 2px rgba(16, 185, 129, 0.08), 0 20px 44px -16px rgba(15, 23, 42, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Ajustes mínimos fora dos utilitários padrão */
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Padrão sutil de grade no hero para estética fintech (zero imagem externa) */
+    .hero-grid-bg {
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.09), transparent 42%),
+        linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+      background-size: auto, 44px 44px, 44px 44px;
+    }
+
+    /* Compensa a altura do header fixo ao navegar por âncoras */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Números alinhados em colunas financeiras */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
+  <!-- Acessibilidade: pular direto ao conteúdo -->
+  <a
+    href="#conteudo-principal"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-slate-900 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <!-- =================================================================
+       1. HEADER — Navegação limpa, sem login/cadastro
+       Nome placeholder fácil de editar: procure por "Renda Exata".
+       ================================================================= -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Logo tipográfico -->
+      <a href="#" class="group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-lg">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-emerald-400 shadow-sm transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17l5-5 4 4 7-9" />
+            <path d="M16 7h4v4" />
+          </svg>
+        </span>
+        <span class="text-lg font-extrabold tracking-tight text-slate-900">
+          Renda<span class="text-emerald-600">Exata</span>
+        </span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
+        <a href="#ferramentas" class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
+          Ferramentas
+        </a>
+        <a href="#como-funciona" class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
+          Como Funciona
+        </a>
+        <a href="#sobre" class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
+          Sobre
+        </a>
+      </nav>
+
+      <!-- Botão menu Mobile -->
+      <button
+        id="menuBtn"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 md:hidden"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <svg id="iconOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h16" />
+        </svg>
+        <svg id="iconClose" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12" />
+          <path d="M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <nav
+      id="mobileMenu"
+      class="hidden border-t border-slate-200 bg-white px-4 pb-4 pt-2 shadow-soft md:hidden"
+      aria-label="Navegação mobile"
+    >
+      <div class="flex flex-col gap-1">
+        <a href="#ferramentas" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900">
+          Ferramentas
+        </a>
+        <a href="#como-funciona" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900">
+          Como Funciona
+        </a>
+        <a href="#sobre" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900">
+          Sobre
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- =================================================================
+         2. HERO SECTION (Acima da dobra — Mobile-first)
+         ================================================================= -->
+    <section class="hero-grid-bg relative overflow-hidden border-b border-slate-200/80">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+        <!-- Coluna Principal: Copy & CTA -->
+        <div class="lg:col-span-7">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            Calculadoras financeiras para decisões reais no Brasil
+          </div>
+
+          <h1 class="text-balance text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem]">
+            Decida com <span class="text-emerald-600">matemática real</span>. Sem planilhas e sem cadastro.
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Compare financiamentos, renda fixa líquida e dividendos em segundos. Ferramentas rápidas, limpas e gratuitas — feitas para responder perguntas financeiras práticas direto no navegador.
+          </p>
+
+          <!-- Botão CTA principal apontando para a Ferramenta 1 -->
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <!-- Altere o href para "#ferramenta-1" se quiser rolar até o card em vez de abrir a rota -->
+            <a
+              href="./amortizar-ou-investir/"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-center text-sm font-bold text-white shadow-sm transition-all duration-150 hover:bg-emerald-600 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:text-base"
+            >
+              <span>Simular Amortização vs. Investimento Agora</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="#ferramentas"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:text-base"
+            >
+              Ver todas as ferramentas
+            </a>
+          </div>
+
+          <!-- Micro-sinais de confiança (zero poluição) -->
+          <ul class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 sm:text-sm">
+            <li class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              100% gratuito
+            </li>
+            <li class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              Sem pedir e-mail
+            </li>
+            <li class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              Cálculo instantâneo no celular
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna Direita: Prévia visual ilustrativa estilo fintech -->
+        <div class="lg:col-span-5" aria-hidden="true">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Prévia ilustrativa · Ferramenta 1
+                </p>
+                <p class="mt-0.5 text-sm font-bold text-slate-900">
+                  Amortizar (Prazo) vs. Investir
+                </p>
+              </div>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+                SAC · IR 15%
+              </span>
+            </div>
+
+            <div class="mt-4 space-y-3">
+              <!-- Cenário A -->
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5">
+                <div class="flex items-center justify-between text-xs font-medium text-emerald-900">
+                  <span>Amortizar financiamento (reduzindo prazo)</span>
+                  <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                    Exemplo
+                  </span>
+                </div>
+                <p class="tabular-nums mt-1.5 text-xl font-extrabold text-slate-900">
+                  CET efetivo vs. ganho líquido
+                </p>
+                <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-emerald-100">
+                  <div class="h-full w-[78%] rounded-full bg-emerald-500"></div>
+                </div>
+              </div>
+
+              <!-- Cenário B -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
+                <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+                  <span>Investir em Renda Fixa (descontado IR)</span>
+                  <span class="text-[11px] text-slate-500">Tabela regressiva</span>
+                </div>
+                <p class="tabular-nums mt-1.5 text-xl font-extrabold text-slate-700">
+                  Líquido real no vencimento
+                </p>
+                <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                  <div class="h-full w-[64%] rounded-full bg-slate-400"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between rounded-xl bg-slate-900 px-4 py-3 text-xs text-slate-200">
+              <span>Saiba exatamente qual opção economiza mais</span>
+              <span class="font-bold text-emerald-400">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. NOSSAS FERRAMENTAS (Grid das 3 ferramentas do ecossistema)
+         ================================================================= -->
+    <section id="ferramentas" class="py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">
+            Nossas Ferramentas
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+            Um hub enxuto para as decisões financeiras que mais pesam no bolso
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Cada calculadora resolve um problema específico com precisão matemática — lançadas em sequência para manter a experiência rápida e confiável.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+          <!-- CARD 1: FERRAMENTA PRINCIPAL (Destaque) -->
+          <article
+            id="ferramenta-1"
+            class="relative flex flex-col rounded-2xl border-2 border-emerald-500 bg-white p-6 shadow-featured sm:p-7"
+          >
+            <!-- Selo Principal -->
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                Disponível
+              </span>
+              <span class="rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+                Principal
+              </span>
+            </div>
+
+            <!-- Ícone -->
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5" />
+                <path d="M5 9.5V20h14V9.5" />
+                <path d="M9 20v-6h6v6" />
+              </svg>
+            </div>
+
+            <h3 class="text-xl font-bold leading-snug tracking-tight text-slate-900">
+              Simulador “Amortizar Financiamento ou Investir?”
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Compare matematicamente se vale mais a pena usar seu dinheiro extra para abater a dívida ou aplicá-lo em Renda Fixa com desconto real de impostos.
+            </p>
+
+            <!-- Benefícios -->
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Tabelas <strong>SAC ou Price</strong> (reduzir prazo ou parcela)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Renda Fixa com <strong>IR regressivo</strong> ou isento (LCI/LCA)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>Gráfico interativo comparando economia líquida</span>
+              </li>
+            </ul>
+
+            <a
+              href="./amortizar-ou-investir/"
+              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+            >
+              <span>Abrir Simulador</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- CARD 2: PRÓXIMO LANÇAMENTO (Sprint 2) -->
+          <article class="flex flex-col rounded-2xl border border-slate-200 bg-white/90 p-6 opacity-90 shadow-soft transition-opacity hover:opacity-100 sm:p-7">
+            <div class="mb-5 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">
+                Em Breve
+              </span>
+              <span class="text-xs font-medium text-slate-400">Sprint 2</span>
+            </div>
+
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m7 14 4-4 4 3 5-6" />
+              </svg>
+            </div>
+
+            <h3 class="text-xl font-bold leading-snug tracking-tight text-slate-800">
+              Comparador Real de Renda Fixa (Pós-IR e Inflação)
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Coloque CDB, LCI/LCA e Tesouro Direto lado a lado no prazo que você escolher e veja quanto realmente sobra líquido no bolso acima da inflação.
+            </p>
+
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-slate-500">
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span>Equivalência líquida entre títulos isentos e tributados</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span>Cálculo de rentabilidade real descontando o IPCA</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              disabled
+              class="mt-7 inline-flex w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-500"
+            >
+              Em desenvolvimento
+            </button>
+          </article>
+
+          <!-- CARD 3: PRÓXIMO LANÇAMENTO (Sprint 3) -->
+          <article class="flex flex-col rounded-2xl border border-slate-200 bg-white/90 p-6 opacity-90 shadow-soft transition-opacity hover:opacity-100 sm:p-7">
+            <div class="mb-5 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">
+                Em Breve
+              </span>
+              <span class="text-xs font-medium text-slate-400">Sprint 3</span>
+            </div>
+
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v8" />
+                <path d="M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2c0 2-5 1.5-5 3.5 0 1.1 1.1 2 2.5 2s2.5-.9 2.5-2" />
+              </svg>
+            </div>
+
+            <h3 class="text-xl font-bold leading-snug tracking-tight text-slate-800">
+              Calculadora de Preço Teto e Efeito Bola de Neve (Ações e FIIs)
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Descubra o preço teto pelos métodos Bazin e Graham e simule em quantos meses os dividendos passam a comprar novas cotas sozinhos.
+            </p>
+
+            <ul class="mt-5 flex-1 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-slate-500">
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span>Margem de segurança por Bazin e Graham</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span>Projeção do ponto de virada (reinvestimento automático)</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              disabled
+              class="mt-7 inline-flex w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-500"
+            >
+              Em desenvolvimento
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. COMO FUNCIONA + DIFERENCIAIS
+         ================================================================= -->
+    <section id="como-funciona" class="border-y border-slate-200/80 bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Fluxo em 3 passos -->
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">
+            Como Funciona
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Por que usar nossas calculadoras?
+          </h2>
+          <p class="mt-3 text-sm text-slate-600 sm:text-base">
+            Sem telas lentas, sem banners em cima dos números e sem exigir seu e-mail para liberar o resultado.
+          </p>
+        </div>
+
+        <!-- 3 Diferenciais -->
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-emerald-600 shadow-sm ring-1 ring-slate-200" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">100% Gratuito e Sem Cadastro</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Privacidade total: seus valores não são enviados para nenhum servidor e não exigimos e-mail para mostrar os resultados. Todos os cálculos rodam localmente no seu navegador.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-emerald-600 shadow-sm ring-1 ring-slate-200" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <path d="M8 7h8" />
+                <path d="M8 12h2" />
+                <path d="M14 12h2" />
+                <path d="M8 16h2" />
+                <path d="M14 16h2" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Matemática Real</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Nada de contas aproximadas de cabeça. Usamos juros compostos, taxas equivalentes mensais/anuais, tabelas SAC e Price e a alíquota correta de Imposto de Renda.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-emerald-600 shadow-sm ring-1 ring-slate-200" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Direto ao Ponto</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Interfaces leves pensadas primeiro para o celular e rápidas no computador. Você informa os dados, compara o cenário vencedor e volta para a sua vida em segundos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Passo a passo discreto -->
+        <div class="mt-10 grid gap-4 rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white sm:grid-cols-3 sm:gap-6 sm:p-7">
+          <div class="flex items-start gap-3">
+            <span class="tabular-nums flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-bold text-emerald-400">
+              1
+            </span>
+            <div>
+              <p class="text-sm font-bold">Escolha a calculadora</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-slate-300">Abra a ferramenta certa para a dúvida financeira que você quer resolver hoje.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="tabular-nums flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-bold text-emerald-400">
+              2
+            </span>
+            <div>
+              <p class="text-sm font-bold">Preencha seus números</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-slate-300">Ajuste saldo devedor, prazo, taxa de juros, CDI ou dividendos conforme o seu contrato.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="tabular-nums flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-bold text-emerald-400">
+              3
+            </span>
+            <div>
+              <p class="text-sm font-bold">Compare o resultado líquido</p>
+              <p class="mt-0.5 text-xs leading-relaxed text-slate-300">Visualize a diferença real em reais e tome sua decisão com segurança e transparência.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. CONTEÚDO BASE PARA SEO (Bloco educativo e escaneável)
+         ================================================================= -->
+    <section id="sobre" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:p-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">
+            Guia Rápido
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Por que simular antes de amortizar um financiamento ou investir no Brasil?
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p>
+              No cenário brasileiro de juros altos e inflação variável, pequenas diferenças de taxa, prazo ou tributação mudam dezenas de milhares de reais ao longo dos anos. Decidir no “achismo” — ou olhando apenas a taxa nominal anunciada pelo banco — costuma levar à escolha menos vantajosa.
+            </p>
+            <p>
+              Antes de usar o 13º salário, bônus ou FGTS para abater uma parcela ou aplicar em um título de Renda Fixa, vale sempre colocar os dois cenários na mesma base líquida de comparação:
+            </p>
+          </div>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+              <h3 class="text-sm font-bold text-slate-900">Financiamento: SAC, Price e CET</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                A taxa efetiva real do seu contrato inclui juros, seguros e tarifas (<strong>CET</strong>). Na amortização extraordinária, reduzir o <strong>prazo</strong> normalmente gera maior economia total de juros do que reduzir o valor da parcela.
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+              <h3 class="text-sm font-bold text-slate-900">Investimentos: IR regressivo e inflação</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Um CDB de 100% do CDI sofre desconto de <strong>22,5% a 15%</strong> de Imposto de Renda conforme o prazo, enquanto LCI e LCA são isentas. Além disso, o ganho verdadeiro é sempre o que sobra acima do <strong>IPCA</strong>.
+              </p>
+            </div>
+          </div>
+
+          <p class="mt-6 text-sm leading-relaxed text-slate-600 sm:text-base">
+            O objetivo do <strong>Renda Exata</strong> é simplificar essa conta para qualquer pessoa — seja para comparar um financiamento imobiliário com a Renda Fixa, avaliar títulos pós-IR ou calcular o preço teto de ações e FIIs sem depender de planilhas complicadas.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       6. FOOTER PROFISSIONAL (Preparado para Google AdSense)
+       Crie as páginas /privacidade, /termos e /contato antes de solicitar
+       aprovação no AdSense.
+       ================================================================= -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+        <!-- Identidade -->
+        <div class="max-w-sm">
+          <a href="#" class="inline-flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-emerald-400" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 17l5-5 4 4 7-9" />
+                <path d="M16 7h4v4" />
+              </svg>
+            </span>
+            <span class="text-base font-extrabold tracking-tight text-slate-900">
+              Renda<span class="text-emerald-600">Exata</span>
+            </span>
+          </a>
+          <p class="mt-3 text-sm leading-relaxed text-slate-500">
+            Calculadoras financeiras gratuitas, rápidas e sem cadastro para apoiar decisões práticas com matemática exata.
+          </p>
+        </div>
+
+        <!-- Links Institucionais (placeholders para AdSense) -->
+        <nav aria-label="Links institucionais">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Institucional</p>
+          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600 md:flex-col md:gap-y-2.5">
+            <li><a href="./privacidade" class="transition-colors hover:text-slate-900">Política de Privacidade</a></li>
+            <li><a href="./termos" class="transition-colors hover:text-slate-900">Termos de Uso</a></li>
+            <li><a href="./contato" class="transition-colors hover:text-slate-900">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Aviso Legal (Disclaimer obrigatório para nicho financeiro) -->
+      <div class="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
+        <strong class="font-semibold text-slate-800">Aviso Legal:</strong>
+        As ferramentas e simulações deste site têm caráter estritamente educativo e informativo, não constituindo recomendação de investimento ou consultoria financeira.
+      </div>
+
+      <div class="mt-6 flex flex-col items-start justify-between gap-2 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <p>&copy; <span id="year">2026</span> Renda Exata. Todos os direitos reservados.</p>
+        <p>Feito para ser rápido, transparente e útil no dia a dia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS mínimo inline (sem bibliotecas externas) -->
+  <script>
+    (function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('iconOpen');
+      const iconClose = document.getElementById('iconClose');
+
+      if (!menuBtn || !mobileMenu) return;
+
+      const setOpen = (isOpen) => {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        iconOpen.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+      };
+
+      menuBtn.addEventListener('click', () => {
+        setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
+  </script>
+</body>
+</html>

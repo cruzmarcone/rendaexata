@@ -1,0 +1,63 @@
+name: CI — Simulador Amortizar ou Investir
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+    paths:
+      - "simulador-amortizacao/**"
+      - ".github/workflows/simulador-ci.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "simulador-amortizacao/**"
+      - ".github/workflows/simulador-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simulador-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Typecheck, Lint, Testes e Build Estático
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: simulador-amortizacao
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Verificar tipos TypeScript
+        run: npm run typecheck
+
+      - name: Executar ESLint
+        run: npm run lint
+
+      - name: Executar testes unitários (/lib/finance.ts)
+        run: npm test
+
+      - name: Gerar build estático (Next.js export)
+        run: npm run build
+
+      - name: Publicar artefato do build estático
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulador-amortizacao-out
+          path: simulador-amortizacao/out
+          retention-days: 14

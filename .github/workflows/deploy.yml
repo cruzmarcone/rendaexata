@@ -1,0 +1,97 @@
+name: Deploy Renda Exata para VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-rendaexata-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, testes e deploy via rsync
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar dependências da Ferramenta 1
+        working-directory: simulador-amortizacao
+        run: npm install
+
+      - name: Verificar tipos, lint e testes da Ferramenta 1
+        working-directory: simulador-amortizacao
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+
+      - name: Gerar build estático da Ferramenta 1 (/amortizar-ou-investir/)
+        working-directory: simulador-amortizacao
+        run: npm run build
+
+      - name: Configurar acesso SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Publicar hub (raiz) no VPS com rsync
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_TARGET: ${{ secrets.VPS_TARGET }}
+        run: |
+          PORT="${VPS_PORT:-22}"
+          TARGET="${VPS_TARGET:-/var/www/rendaexata.com.br}"
+          rsync -avz --no-o --no-g --omit-dir-times --delete --checksum \
+            --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='README.md' \
+            --exclude='.env*' \
+            --exclude='*.bak' \
+            --exclude='node_modules/' \
+            --exclude='simulador-amortizacao/' \
+            --exclude='amortizar-ou-investir/' \
+            -e "ssh -i ~/.ssh/deploy_key -p ${PORT} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
+            ./ "${VPS_USER}@${VPS_HOST}:${TARGET}/"
+
+      - name: Publicar Ferramenta 1 (/amortizar-ou-investir/) com rsync
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_TARGET: ${{ secrets.VPS_TARGET }}
+        run: |
+          PORT="${VPS_PORT:-22}"
+          TARGET="${VPS_TARGET:-/var/www/rendaexata.com.br}"
+          ssh -i ~/.ssh/deploy_key -p "${PORT}" -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "${VPS_USER}@${VPS_HOST}" "mkdir -p '${TARGET}/amortizar-ou-investir'"
+          rsync -avz --no-o --no-g --omit-dir-times --delete --checksum \
+            --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
+            -e "ssh -i ~/.ssh/deploy_key -p ${PORT} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
+            simulador-amortizacao/out/ "${VPS_USER}@${VPS_HOST}:${TARGET}/amortizar-ou-investir/"
+
+      - name: Remover chave temporária
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
