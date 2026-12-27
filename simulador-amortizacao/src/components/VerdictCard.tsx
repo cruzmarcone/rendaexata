@@ -53,7 +53,7 @@ export function VerdictCard({ result, comImpostoRenda }: VerdictCardProps) {
           {badgeText}
         </span>
 
-        <span className="text-xs font-medium text-slate-500">
+        <span className="text-xs font-medium text-slate-500 tabular-nums">
           Taxas mensais equivalentes: Financiamento{" "}
           <strong className="text-slate-700">
             {formatPercent(result.taxaMensalFinanciamento * 100)}
@@ -78,7 +78,7 @@ export function VerdictCard({ result, comImpostoRenda }: VerdictCardProps) {
         </div>
       ) : (
         <div>
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">
             {isInvestir
               ? "Investir o dinheiro extra gera "
               : "Amortizar o financiamento economiza "}
@@ -89,40 +89,53 @@ export function VerdictCard({ result, comImpostoRenda }: VerdictCardProps) {
             </span>{" "}
             a mais
           </h3>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed tabular-nums">
             {isInvestir ? (
               <>
-                Ao manter o financiamento original e investir os aportes{" "}
-                {comImpostoRenda ? "(já descontando o IR regressivo)" : "(isento de IR)"}
-                , o seu rendimento líquido acumulado de{" "}
+                Comparando o patrimônio líquido final até o término do prazo
+                original (reinvestindo na mesma Renda Fixa{" "}
+                {comImpostoRenda
+                  ? "já descontado o IR regressivo"
+                  : "isenta de IR"}{" "}
+                as parcelas economizadas ou liberadas após a quitação): no
+                cenário Investir você acumula{" "}
                 <strong className="text-slate-800">
-                  {formatBRL(result.rendimentoLiquidoInvestido)}
+                  {formatBRL(result.saldoLiquidoInvestidoFinal)}
                 </strong>{" "}
-                supera os{" "}
+                contra{" "}
                 <strong className="text-slate-800">
-                  {formatBRL(result.economiaJuros)}
+                  {formatBRL(result.patrimonioLiquidoAmortizarFinal)}
                 </strong>{" "}
-                que seriam economizados em juros.
+                ao amortizar.
               </>
             ) : (
               <>
-                Amortizar a dívida reduz{" "}
+                Comparando o patrimônio líquido final até o término do prazo
+                original (reinvestindo na mesma Renda Fixa{" "}
+                {comImpostoRenda
+                  ? "após o IR regressivo"
+                  : "isenta de IR"}{" "}
+                todas as parcelas economizadas ou liberadas após quitar a
+                dívida): ao amortizar você termina com{" "}
+                <strong className="text-slate-800">
+                  {formatBRL(result.patrimonioLiquidoAmortizarFinal)}
+                </strong>{" "}
+                líquidos, superando os{" "}
+                <strong className="text-slate-800">
+                  {formatBRL(result.saldoLiquidoInvestidoFinal)}
+                </strong>{" "}
+                do cenário Investir (além de economizar{" "}
                 <strong className="text-slate-800">
                   {formatBRL(result.economiaJuros)}
                 </strong>{" "}
-                em juros futuros, superando o rendimento líquido de{" "}
-                <strong className="text-slate-800">
-                  {formatBRL(result.rendimentoLiquidoInvestido)}
-                </strong>{" "}
-                que seria obtido na Renda Fixa{" "}
-                {comImpostoRenda ? "após o IR regressivo" : "isenta de IR"}.
+                em juros).
               </>
             )}
           </p>
         </div>
       )}
 
-      <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-white/80 p-3 text-xs text-slate-600">
+      <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-white/80 p-3 text-xs text-slate-600 tabular-nums">
         {result.mesSuperacao !== null ? (
           <>
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
@@ -145,6 +158,31 @@ export function VerdictCard({ result, comImpostoRenda }: VerdictCardProps) {
             </span>
           </>
         )}
+      </div>
+
+      <div className="mt-4 flex items-center justify-end gap-1.5 border-t border-slate-200/60 pt-2.5 text-[11px] font-medium text-slate-400">
+        <span
+          className="flex h-4 w-4 items-center justify-center rounded bg-[#0F172A]"
+          aria-hidden="true"
+        >
+          <svg
+            className="h-2.5 w-2.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M5 8.2h11.2L19 11H5V8.2Z" fill="#10B981" />
+            <rect
+              x="5"
+              y="13.2"
+              width="14"
+              height="2.8"
+              rx="1"
+              fill="#059669"
+            />
+          </svg>
+        </span>
+        <span className="tracking-tight">rendaexata.com.br</span>
       </div>
     </section>
   );

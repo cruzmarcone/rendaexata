@@ -28,6 +28,7 @@ export interface MonthlyRow {
   amortizacaoAmortizado: number;
   aporteExtraAplicado: number;
   saldoDevedorAmortizado: number;
+  saldoLiquidoReinvestidoAmortizar: number;
   // Cenário Investir
   totalAportadoInvestimento: number;
   saldoBrutoInvestido: number;
@@ -50,6 +51,7 @@ export interface SimulationResult {
   saldoBrutoInvestidoFinal: number;
   saldoLiquidoInvestidoFinal: number;
   rendimentoLiquidoInvestido: number;
+  patrimonioLiquidoAmortizarFinal: number;
   totalImpostoRendaPago: number;
   mesSuperacao: number | null;
   vencedor: VerdictWinner;
@@ -117,12 +119,43 @@ interface InvestmentTranche {
 
 const EPSILON = 1e-6;
 
+function evaluateTranches(
+  tranches: InvestmentTranche[],
+  currentMes: number,
+  taxaMensalInv: number,
+  comImpostoRenda: boolean
+): { aportado: number; bruto: number; liquido: number; imposto: number } {
+  let aportado = 0;
+  let bruto = 0;
+  let liquido = 0;
+  let imposto = 0;
+
+  for (let i = 0; i < tranches.length; i++) {
+    const tranche = tranches[i];
+    const idadeMeses = currentMes - tranche.mes;
+    const valorBruto = tranche.valor * Math.pow(1 + taxaMensalInv, idadeMeses);
+    const rendimento = Math.max(0, valorBruto - tranche.valor);
+    const aliquota = comImpostoRenda
+      ? getRegressiveIRRate(idadeMeses * 30)
+      : 0;
+    const impostoTranche = rendimento * aliquota;
+    const valorLiquido = valorBruto - impostoTranche;
+
+    aportado += tranche.valor;
+    bruto += valorBruto;
+    liquido += valorLiquido;
+    imposto += impostoTranche;
+  }
+
+  return { aportado, bruto, liquido, imposto };
+}
+
 /**
- * Simula mês a mês os cenários Base, Amortizar e Investir.
+ * Simula mês a mês os cenários Base, Amortizar e Investir com equivalência de fluxo de caixa.
  */
 export function simulateComparison(input: SimulationInput): SimulationResult {
   const saldoInicial = Math.max(0, input.saldoDevedorAtual);
-  const prazo = Math.max(1, Math.round(input.prazoRestante));
+  const prazo = Math.min(600, Math.max(1, Math.round(input.prazoRestante)));
   const aporteMensal = Math.max(0, input.aporteExtraMensal);
   const aporteUnico = Math.max(0, input.aporteExtraUnico);
 
@@ -139,11 +172,17 @@ export function simulateComparison(input: SimulationInput): SimulationResult {
   let saldoAmort = Math.max(0, saldoInicial - aporteUnico);
   let totalJurosAmortizado = 0;
   let totalPagoAmortizado = aporteUnico > saldoInicial ? saldoInicial : aporteUnico;
-  let mesesAmortizado = saldoAmort > EPSILON ? 0 : 0;
+  let mesesAmortizado = 0;
 
   const tranches: InvestmentTranche[] = [];
   if (aporteUnico > 0) {
     tranches.push({ mes: 0, valor: aporteUnico });
+  }
+
+  const tranchesAmortizar: InvestmentTranche[] = [];
+  const excedenteMes0 = Math.max(0, aporteUnico - saldoInicial);
+  if (excedenteMes0 > EPSILON) {
+    tranchesAmortizar.push({ mes: 0, valor: excedenteMes0 });
   }
 
   let mesSuperacao: number | null =
@@ -162,6 +201,7 @@ export function simulateComparison(input: SimulationInput): SimulationResult {
       amortizacaoAmortizado: Math.min(saldoInicial, aporteUnico),
       aporteExtraAplicado: Math.min(saldoInicial, aporteUnico),
       saldoDevedorAmortizado: saldoAmort,
+      saldoLiquidoReinvestidoAmortizar: excedenteMes0,
       totalAportadoInvestimento: aporteUnico,
       saldoBrutoInvestido: aporteUnico,
       saldoLiquidoInvestido: aporteUnico,
@@ -176,6 +216,7 @@ export function simulateComparison(input: SimulationInput): SimulationResult {
   let saldoLiquidoInvestidoFinal = aporteUnico;
   let totalAportadoInvestimento = aporteUnico;
   let totalImpostoRendaPago = 0;
+  let patrimonioLiquidoAmortizarFinal = excedenteMes0;
 
   for (let mes = 1; mes <= prazo; mes++) {
     // 1. Cenário Base
@@ -251,39 +292,39 @@ export function simulateComparison(input: SimulationInput): SimulationResult {
       parcelaInicialAmortizada = parcelaAmort;
     }
 
+    // Equivalência de fluxo de caixa: sobra do Cenário Amortizar é reinvestida na mesma taxa
+    const desembolsoReferencia = parcelaBase + aporteMensal;
+    const sobraAmortizar = Math.max(0, desembolsoReferencia - parcelaAmort);
+    if (sobraAmortizar > EPSILON) {
+      tranchesAmortizar.push({ mes, valor: sobraAmortizar });
+    }
+
+    const amortInvMes = evaluateTranches(
+      tranchesAmortizar,
+      mes,
+      taxaMensalInv,
+      input.comImpostoRenda
+    );
+    patrimonioLiquidoAmortizarFinal = amortInvMes.liquido;
+
     // 3. Cenário Investir
     if (aporteMensal > 0) {
       tranches.push({ mes, valor: aporteMensal });
     }
 
-    let brutoMes = 0;
-    let liquidoMes = 0;
-    let aportadoMes = 0;
-    let impostoMes = 0;
+    const invMes = evaluateTranches(
+      tranches,
+      mes,
+      taxaMensalInv,
+      input.comImpostoRenda
+    );
 
-    for (let i = 0; i < tranches.length; i++) {
-      const tranche = tranches[i];
-      const idadeMeses = mes - tranche.mes;
-      const valorBruto = tranche.valor * Math.pow(1 + taxaMensalInv, idadeMeses);
-      const rendimento = Math.max(0, valorBruto - tranche.valor);
-      const aliquota = input.comImpostoRenda
-        ? getRegressiveIRRate(idadeMeses * 30)
-        : 0;
-      const imposto = rendimento * aliquota;
-      const valorLiquido = valorBruto - imposto;
+    totalAportadoInvestimento = invMes.aportado;
+    saldoBrutoInvestidoFinal = invMes.bruto;
+    saldoLiquidoInvestidoFinal = invMes.liquido;
+    totalImpostoRendaPago = invMes.imposto;
 
-      aportadoMes += tranche.valor;
-      brutoMes += valorBruto;
-      liquidoMes += valorLiquido;
-      impostoMes += imposto;
-    }
-
-    totalAportadoInvestimento = aportadoMes;
-    saldoBrutoInvestidoFinal = brutoMes;
-    saldoLiquidoInvestidoFinal = liquidoMes;
-    totalImpostoRendaPago = impostoMes;
-
-    if (mesSuperacao === null && liquidoMes >= saldoBase) {
+    if (mesSuperacao === null && invMes.liquido >= saldoBase) {
       mesSuperacao = mes;
     }
 
@@ -299,10 +340,11 @@ export function simulateComparison(input: SimulationInput): SimulationResult {
       amortizacaoAmortizado: amortRegular + extraAplicado,
       aporteExtraAplicado: extraAplicado,
       saldoDevedorAmortizado: saldoAmort,
-      totalAportadoInvestimento: aportadoMes,
-      saldoBrutoInvestido: brutoMes,
-      saldoLiquidoInvestido: liquidoMes,
-      rendimentoLiquidoAcumulado: liquidoMes - aportadoMes,
+      saldoLiquidoReinvestidoAmortizar: amortInvMes.liquido,
+      totalAportadoInvestimento: invMes.aportado,
+      saldoBrutoInvestido: invMes.bruto,
+      saldoLiquidoInvestido: invMes.liquido,
+      rendimentoLiquidoAcumulado: invMes.liquido - invMes.aportado,
     });
   }
 
@@ -316,18 +358,20 @@ export function simulateComparison(input: SimulationInput): SimulationResult {
   let vencedor: VerdictWinner = "EMPATE";
   let diferencaReais = 0;
 
-  if (aporteMensal === 0 && aporteUnico === 0) {
+  if (
+    (aporteMensal === 0 && aporteUnico === 0) ||
+    Math.abs(patrimonioLiquidoAmortizarFinal - saldoLiquidoInvestidoFinal) < 1
+  ) {
     vencedor = "EMPATE";
     diferencaReais = 0;
-  } else if (Math.abs(rendimentoLiquidoInvestido - economiaJuros) < 1) {
-    vencedor = "EMPATE";
-    diferencaReais = 0;
-  } else if (rendimentoLiquidoInvestido > economiaJuros) {
-    vencedor = "INVESTIR";
-    diferencaReais = rendimentoLiquidoInvestido - economiaJuros;
-  } else {
+  } else if (patrimonioLiquidoAmortizarFinal > saldoLiquidoInvestidoFinal) {
     vencedor = "AMORTIZAR";
-    diferencaReais = economiaJuros - rendimentoLiquidoInvestido;
+    diferencaReais =
+      patrimonioLiquidoAmortizarFinal - saldoLiquidoInvestidoFinal;
+  } else {
+    vencedor = "INVESTIR";
+    diferencaReais =
+      saldoLiquidoInvestidoFinal - patrimonioLiquidoAmortizarFinal;
   }
 
   return {
@@ -345,6 +389,7 @@ export function simulateComparison(input: SimulationInput): SimulationResult {
     saldoBrutoInvestidoFinal,
     saldoLiquidoInvestidoFinal,
     rendimentoLiquidoInvestido,
+    patrimonioLiquidoAmortizarFinal,
     totalImpostoRendaPago,
     mesSuperacao,
     vencedor,

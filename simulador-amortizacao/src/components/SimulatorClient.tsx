@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ArrowLeft, Calculator } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import {
   DEFAULT_SIMULATION_INPUT,
   SimulationInput,
@@ -29,16 +29,57 @@ export function SimulatorClient() {
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition-colors hover:text-emerald-600 sm:text-sm"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Voltar ao Renda Exata</span>
+              <span>Voltar ao RendaExata</span>
             </a>
-            <span className="text-xs font-extrabold tracking-tight text-slate-900 sm:text-sm">
-              Renda<span className="text-emerald-600">Exata</span>
-            </span>
+            <a href="../" className="inline-flex items-center gap-2">
+              <span
+                className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0F172A]"
+                aria-hidden="true"
+              >
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M5 8.2h11.2L19 11H5V8.2Z" fill="#10B981" />
+                  <rect
+                    x="5"
+                    y="13.2"
+                    width="14"
+                    height="2.8"
+                    rx="1"
+                    fill="#059669"
+                  />
+                </svg>
+              </span>
+              <span className="font-display text-sm font-extrabold tracking-[-0.02em] text-[#0F172A] sm:text-base">
+                Renda<span className="text-[#059669]">Exata</span>
+              </span>
+            </a>
           </div>
 
           <div className="flex items-center gap-3 pb-1">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-emerald-400 shadow-sm">
-              <Calculator className="h-5 w-5" aria-hidden="true" />
+            <div
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] shadow-sm"
+              aria-hidden="true"
+            >
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M5 8.2h11.2L19 11H5V8.2Z" fill="#10B981" />
+                <rect
+                  x="5"
+                  y="13.2"
+                  width="14"
+                  height="2.8"
+                  rx="1"
+                  fill="#059669"
+                />
+              </svg>
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">

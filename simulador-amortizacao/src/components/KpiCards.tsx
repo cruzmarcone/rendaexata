@@ -25,10 +25,10 @@ export function KpiCards({ result, comImpostoRenda }: KpiCardsProps) {
             <ShieldCheck className="h-4 w-4" />
           </span>
         </div>
-        <p className="mt-3 text-2xl font-bold text-slate-900 tracking-tight">
+        <p className="mt-3 text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
           {formatBRL(result.economiaJuros)}
         </p>
-        <p className="mt-1.5 text-xs text-slate-500">
+        <p className="mt-1.5 text-xs text-slate-500 tabular-nums">
           Juros totais caem de{" "}
           <span className="font-medium text-slate-700">
             {formatBRL(result.totalJurosBase)}
@@ -49,13 +49,13 @@ export function KpiCards({ result, comImpostoRenda }: KpiCardsProps) {
             <Clock className="h-4 w-4" />
           </span>
         </div>
-        <p className="mt-3 text-2xl font-bold text-slate-900 tracking-tight">
+        <p className="mt-3 text-2xl font-bold text-slate-900 tracking-tight tabular-nums">
           {result.mesesEconomizados}{" "}
           <span className="text-base font-semibold text-slate-600">
             {result.mesesEconomizados === 1 ? "mês" : "meses"}
           </span>
         </p>
-        <p className="mt-1.5 text-xs text-slate-500">
+        <p className="mt-1.5 text-xs text-slate-500 tabular-nums">
           {result.mesesEconomizados > 0
             ? `${formatMonthsAsYearsAndMonths(
                 result.mesesEconomizados
@@ -73,10 +73,10 @@ export function KpiCards({ result, comImpostoRenda }: KpiCardsProps) {
             <PiggyBank className="h-4 w-4" />
           </span>
         </div>
-        <p className="mt-3 text-2xl font-bold text-emerald-600 tracking-tight">
+        <p className="mt-3 text-2xl font-bold text-emerald-600 tracking-tight tabular-nums">
           {formatBRL(result.saldoLiquidoInvestidoFinal)}
         </p>
-        <p className="mt-1.5 text-xs text-slate-500">
+        <p className="mt-1.5 text-xs text-slate-500 tabular-nums">
           Lucro líquido de{" "}
           <span className="font-medium text-slate-700">
             {formatBRL(result.rendimentoLiquidoInvestido)}

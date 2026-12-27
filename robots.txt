@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rendaexata.com.br/sitemap.xml
