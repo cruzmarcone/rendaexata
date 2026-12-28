@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -58,6 +59,18 @@ export default function RootLayout({
       className={`${inter.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen bg-slate-50 font-sans text-slate-900">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-C3QP3M9JXK');
+          `}
+        </Script>
         {children}
       </body>
     </html>
