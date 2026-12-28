@@ -27,22 +27,22 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Instalar dependências da Ferramenta 1
-        working-directory: simulador-amortizacao
+      - name: Instalar dependências das calculadoras
+        working-directory: calculadoras
         run: npm install
 
       - name: Compilar Tailwind CSS estático das páginas do hub
-        run: ./simulador-amortizacao/node_modules/.bin/tailwindcss -c tailwind.static.config.js -i styles/static.css -o assets/styles.css --minify
+        run: ./calculadoras/node_modules/.bin/tailwindcss -c tailwind.static.config.js -i styles/static.css -o assets/styles.css --minify
 
-      - name: Verificar tipos, lint e testes da Ferramenta 1
-        working-directory: simulador-amortizacao
+      - name: Verificar tipos, lint e testes das calculadoras
+        working-directory: calculadoras
         run: |
           npm run typecheck
           npm run lint
           npm test
 
-      - name: Gerar build estático da Ferramenta 1 (/amortizar-ou-investir/)
-        working-directory: simulador-amortizacao
+      - name: Gerar build estático das 3 calculadoras
+        working-directory: calculadoras
         run: npm run build
 
       - name: Configurar acesso SSH
@@ -78,12 +78,16 @@ jobs:
             --exclude='styles/' \
             --exclude='tailwind.static.config.js' \
             --exclude='node_modules/' \
+            --exclude='calculadoras/' \
             --exclude='simulador-amortizacao/' \
+            --exclude='_next/' \
             --exclude='amortizar-ou-investir/' \
+            --exclude='comparador-renda-fixa/' \
+            --exclude='preco-teto-acoes-fiis/' \
             -e "ssh -i ~/.ssh/deploy_key -p ${PORT} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
             ./ "${VPS_USER}@${VPS_HOST}:${TARGET}/"
 
-      - name: Publicar Ferramenta 1 (/amortizar-ou-investir/) com rsync
+      - name: Publicar assets e rotas das 3 calculadoras com rsync
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
@@ -93,11 +97,14 @@ jobs:
           PORT="${VPS_PORT:-22}"
           TARGET="${VPS_TARGET:-/var/www/rendaexata.com.br}"
           ssh -i ~/.ssh/deploy_key -p "${PORT}" -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
-            "${VPS_USER}@${VPS_HOST}" "mkdir -p '${TARGET}/amortizar-ou-investir'"
-          rsync -avz --no-o --no-g --omit-dir-times --delete --checksum \
-            --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
-            -e "ssh -i ~/.ssh/deploy_key -p ${PORT} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
-            simulador-amortizacao/out/ "${VPS_USER}@${VPS_HOST}:${TARGET}/amortizar-ou-investir/"
+            "${VPS_USER}@${VPS_HOST}" "mkdir -p '${TARGET}/_next' '${TARGET}/amortizar-ou-investir' '${TARGET}/comparador-renda-fixa' '${TARGET}/preco-teto-acoes-fiis'"
+
+          for DIR in _next amortizar-ou-investir comparador-renda-fixa preco-teto-acoes-fiis; do
+            rsync -avz --no-o --no-g --omit-dir-times --delete --checksum \
+              --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
+              -e "ssh -i ~/.ssh/deploy_key -p ${PORT} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
+              "calculadoras/out/${DIR}/" "${VPS_USER}@${VPS_HOST}:${TARGET}/${DIR}/"
+          done
 
       - name: Remover chave temporária
         if: always()

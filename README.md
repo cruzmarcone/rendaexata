@@ -5,13 +5,13 @@ Portal estático de micro-ferramentas financeiras gratuitas, rápidas e sem cada
 ## Ecossistema de Ferramentas
 
 1. **Simulador “Amortizar Financiamento ou Investir?”** (`./amortizar-ou-investir/`) — **No ar** (Next.js estático + Vitest)
-2. **Comparador Real de Renda Fixa (Pós-IR e Inflação)** — *Sprint 2 (em breve)*
-3. **Calculadora de Preço Teto e Efeito Bola de Neve (Ações e FIIs)** — *Sprint 3 (em breve)*
+2. **Comparador Real de Renda Fixa (Pós-IR e Inflação)** (`./comparador-renda-fixa/`) — **No ar** (Next.js estático + Vitest)
+3. **Calculadora de Preço Teto e Efeito Bola de Neve (Ações e FIIs)** (`./preco-teto-acoes-fiis/`) — **No ar** (Next.js estático + Vitest)
 
 ## Estrutura do projeto
 
-- `index.html` — home do hub autocontida (Tailwind CSS via CDN, SEO técnico, Open Graph, JSON-LD `WebSite` e footer preparado para AdSense)
-- `simulador-amortizacao/` — aplicação Next.js (App Router, TypeScript, Tailwind CSS, Recharts, Vitest) exportada estaticamente para `/amortizar-ou-investir/`
+- `index.html` — home do hub (CSS compilado em `assets/styles.css`, SEO técnico, Open Graph, JSON-LD `WebSite` e footer preparado para AdSense)
+- `calculadoras/` — aplicação Next.js 14 unificada (App Router, TypeScript, Tailwind CSS, Recharts, Vitest) exportada estaticamente para `/amortizar-ou-investir/`, `/comparador-renda-fixa/` e `/preco-teto-acoes-fiis/`
 - `.github/workflows/deploy.yml` — build, checagens, testes e deploy automático para `/var/www/rendaexata.com.br/`
 - `.github/workflows/simulador-ci.yml` — CI para PRs e branches de desenvolvimento
 
@@ -41,7 +41,7 @@ Fontes de dados que valem para esta arquitetura:
 
 ### Eventos GA4 (sem valores financeiros)
 
-Nenhum valor digitado (saldo, taxas, aportes, resultados em R$) é enviado. `trackEvent` (`simulador-amortizacao/src/lib/analytics.ts`) aceita apenas textos e booleanos.
+Nenhum valor digitado (saldo, taxas, aportes, resultados em R$) é enviado. `trackEvent` (`calculadoras/src/lib/analytics.ts`) aceita apenas textos e booleanos.
 
 | Evento | Parâmetros | Quando dispara |
 | --- | --- | --- |

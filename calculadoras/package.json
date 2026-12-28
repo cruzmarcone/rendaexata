@@ -1,8 +1,8 @@
 {
-  "name": "simulador-amortizacao",
+  "name": "renda-exata-calculadoras",
   "version": "1.0.0",
   "private": true,
-  "description": "Simulador financeiro: Amortizar Financiamento (SAC/Price) ou Investir em Renda Fixa?",
+  "description": "Calculadoras financeiras do Renda Exata: Amortização vs Investimento, Comparador Real de Renda Fixa e Preço Teto / Bola de Neve (Ações e FIIs).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

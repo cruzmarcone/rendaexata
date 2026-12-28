@@ -92,12 +92,18 @@
         </span>
       </a>
 
-      <nav class="flex items-center gap-6" aria-label="Navegação principal">
+      <nav class="flex items-center gap-5" aria-label="Navegação principal">
         <a href="../#ferramentas" class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
           Ferramentas
         </a>
-        <a href="../amortizar-ou-investir/" class="text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-800">
-          Simulador
+        <a href="../amortizar-ou-investir/" class="hidden text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700 md:inline">
+          Amortização
+        </a>
+        <a href="../comparador-renda-fixa/" class="hidden text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700 md:inline">
+          Renda Fixa
+        </a>
+        <a href="../preco-teto-acoes-fiis/" class="hidden text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700 md:inline">
+          Preço Teto
         </a>
         <a href="../sobre/" class="text-sm font-semibold text-slate-900">
           Sobre
@@ -135,23 +141,29 @@
           </p>
           <ul class="mt-2 list-disc space-y-2 pl-5">
             <li>
-              <strong>Taxas equivalentes reais:</strong> conversão de juros anuais para mensais via juros compostos, evitando aproximações simples que distorcem prazos longos.
+              <strong>Taxas equivalentes reais:</strong> conversão de juros anuais para mensais, dias úteis (252) e dias corridos (365) via juros compostos, evitando aproximações simples que distorcem prazos longos.
             </li>
             <li>
               <strong>Sistemas SAC e Price:</strong> simulação mês a mês considerando amortização para reduzir prazo ou reduzir parcela, com equivalência de fluxo de caixa entre os cenários.
             </li>
             <li>
-              <strong>IR regressivo por dias corridos:</strong> cálculo individual por aporte conforme a tabela regressiva vigente no Brasil (22,5% até 180 dias, 20% de 181 a 360 dias, 17,5% de 361 a 720 dias e 15% acima de 720 dias), além da opção para títulos isentos (LCI, LCA, CRI, CRA).
+              <strong>IR regressivo e IOF oficial:</strong> cálculo individual por aporte conforme a tabela regressiva vigente no Brasil (22,5% até 180 dias, 20% de 181 a 360 dias, 17,5% de 361 a 720 dias e 15% acima de 720 dias), tabela de IOF (Decreto nº 6.306/2007) para resgates abaixo de 30 dias, isenção (LCI/LCA/CRI/CRA) e desconto real pelo IPCA (equação de Fisher).
             </li>
             <li>
-              <strong>Testes automatizados:</strong> o motor financeiro passa por bateria de testes unitários com Vitest a cada publicação, garantindo consistência entre as fórmulas e os exemplos exibidos na página.
+              <strong>Valuation e renda passiva (Ações e FIIs):</strong> Preço Teto de Décio Bazin, fórmula de Benjamin Graham (√(22,5 × LPA × VPA) para ações), margem de segurança e simulação mês a mês do Magic Number com reinvestimento automático e caixa residual.
             </li>
             <li>
-              <strong>Limitações declaradas:</strong> deixamos explícito o que não entra na conta simplificada (como seguros MIP/DFI, tarifas administrativas e indexadores TR/IPCA) e orientamos o uso do CET do contrato para simulações mais conservadoras.
+              <strong>Testes automatizados:</strong> os motores financeiros passam por bateria de testes unitários com Vitest a cada publicação, garantindo consistência entre as fórmulas e os exemplos exibidos nas páginas.
+            </li>
+            <li>
+              <strong>Limitações declaradas:</strong> deixamos explícito o que não entra na conta simplificada (como seguros MIP/DFI, tarifas, taxa B3, marcação a mercado ou variação futura de dividendos) e orientamos análise complementar antes de qualquer decisão.
             </li>
           </ul>
           <p class="mt-3">
-            Quer conferir as fórmulas e exemplos passo a passo? Acesse a seção <a href="../amortizar-ou-investir/#como-calculamos" class="font-medium text-emerald-700 underline hover:text-emerald-800">Como calculamos</a> no simulador.
+            Quer conferir as fórmulas e exemplos passo a passo? Acesse:
+            <a href="../amortizar-ou-investir/#como-calculamos" class="font-medium text-emerald-700 underline hover:text-emerald-800">Amortização vs. Investimento</a>,
+            <a href="../comparador-renda-fixa/#como-calculamos" class="font-medium text-emerald-700 underline hover:text-emerald-800">Comparador de Renda Fixa</a> e
+            <a href="../preco-teto-acoes-fiis/#como-calculamos" class="font-medium text-emerald-700 underline hover:text-emerald-800">Preço Teto e Bola de Neve</a>.
           </p>
         </section>
 
@@ -200,13 +212,15 @@
           </span>
         </a>
 
-        <nav aria-label="Links institucionais">
-          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
-            <li><a href="../sobre/" class="font-semibold text-slate-900">Sobre</a></li>
-            <li><a href="../privacidade/" class="transition-colors hover:text-slate-900">Política de Privacidade</a></li>
-            <li><a href="../termos/" class="transition-colors hover:text-slate-900">Termos de Uso</a></li>
-            <li><a href="../contato/" class="transition-colors hover:text-slate-900">Contato</a></li>
-          </ul>
+        <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+          <a href="../amortizar-ou-investir/" class="transition-colors hover:text-emerald-700">Amortização</a>
+          <a href="../comparador-renda-fixa/" class="transition-colors hover:text-emerald-700">Renda Fixa</a>
+          <a href="../preco-teto-acoes-fiis/" class="transition-colors hover:text-emerald-700">Preço Teto</a>
+          <span class="hidden text-slate-300 sm:inline">|</span>
+          <a href="../sobre/" class="font-semibold text-slate-900">Sobre</a>
+          <a href="../privacidade/" class="transition-colors hover:text-slate-900">Política de Privacidade</a>
+          <a href="../termos/" class="transition-colors hover:text-slate-900">Termos de Uso</a>
+          <a href="../contato/" class="transition-colors hover:text-slate-900">Contato</a>
         </nav>
       </div>
 

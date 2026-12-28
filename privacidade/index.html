@@ -64,12 +64,18 @@
         </span>
       </a>
 
-      <nav class="flex items-center gap-6" aria-label="Navegação principal">
+      <nav class="flex items-center gap-5" aria-label="Navegação principal">
         <a href="../#ferramentas" class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
           Ferramentas
         </a>
-        <a href="../amortizar-ou-investir/" class="text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-800">
-          Simulador
+        <a href="../amortizar-ou-investir/" class="hidden text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700 md:inline">
+          Amortização
+        </a>
+        <a href="../comparador-renda-fixa/" class="hidden text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700 md:inline">
+          Renda Fixa
+        </a>
+        <a href="../preco-teto-acoes-fiis/" class="hidden text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700 md:inline">
+          Preço Teto
         </a>
         <a href="../sobre/" class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
           Sobre
@@ -190,13 +196,15 @@
           </span>
         </a>
 
-        <nav aria-label="Links institucionais">
-          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
-            <li><a href="../sobre/" class="transition-colors hover:text-slate-900">Sobre</a></li>
-            <li><a href="../privacidade/" class="font-semibold text-slate-900">Política de Privacidade</a></li>
-            <li><a href="../termos/" class="transition-colors hover:text-slate-900">Termos de Uso</a></li>
-            <li><a href="../contato/" class="transition-colors hover:text-slate-900">Contato</a></li>
-          </ul>
+        <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+          <a href="../amortizar-ou-investir/" class="transition-colors hover:text-emerald-700">Amortização</a>
+          <a href="../comparador-renda-fixa/" class="transition-colors hover:text-emerald-700">Renda Fixa</a>
+          <a href="../preco-teto-acoes-fiis/" class="transition-colors hover:text-emerald-700">Preço Teto</a>
+          <span class="hidden text-slate-300 sm:inline">|</span>
+          <a href="../sobre/" class="transition-colors hover:text-slate-900">Sobre</a>
+          <a href="../privacidade/" class="font-semibold text-slate-900">Política de Privacidade</a>
+          <a href="../termos/" class="transition-colors hover:text-slate-900">Termos de Uso</a>
+          <a href="../contato/" class="transition-colors hover:text-slate-900">Contato</a>
         </nav>
       </div>
 

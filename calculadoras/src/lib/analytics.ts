@@ -15,6 +15,8 @@ export type AnalyticsEventName =
   | "assumptions_open"
   | "guide_cta_click";
 
+export type AnalyticsToolName = "amortizacao" | "renda_fixa" | "preco_teto";
+
 export type AnalyticsParams = Record<string, string | boolean>;
 
 declare global {

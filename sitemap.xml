@@ -11,6 +11,16 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://rendaexata.com.br/comparador-renda-fixa/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rendaexata.com.br/preco-teto-acoes-fiis/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://rendaexata.com.br/sobre/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

@@ -22,6 +22,18 @@ export function formatBRL(value: number): string {
   return brlFormatter.format(value);
 }
 
+export function formatInteger(value: number): string {
+  if (!Number.isFinite(value)) return "0";
+  return new Intl.NumberFormat("pt-BR", {
+    maximumFractionDigits: 0,
+  }).format(Math.round(value));
+}
+
+export function formatDaysLabel(days: number): string {
+  const d = Math.max(0, Math.round(days));
+  return `${formatInteger(d)} ${d === 1 ? "dia" : "dias"}`;
+}
+
 export function formatBRLCompact(value: number): string {
   if (!Number.isFinite(value)) return "R$ 0";
   return brlCompactFormatter.format(value);

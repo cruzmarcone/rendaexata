@@ -1,0 +1,91 @@
+"use client";
+
+import React from "react";
+import { ChevronDown, ShieldCheck } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
+import { PRECO_TETO_LIMITATIONS } from "@/lib/preco-teto-summary";
+
+const INCLUDED = [
+  "Preço Teto de Décio Bazin: Dividendo Anual / DY Mínimo Desejado",
+  "Fórmula de Benjamin Graham para ações: √(22,5 × LPA × VPA)",
+  "Margem de Segurança (%) comparando cotação atual e preço teto/justo",
+  "Simulação mês a mês com reinvestimento automático de dividendos e caixa residual",
+];
+
+export function PrecoTetoAssumptionsNotice() {
+  return (
+    <aside
+      aria-label="Antes de ler o resultado"
+      className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-4 sm:p-5 text-sm text-slate-700"
+    >
+      <div className="flex items-start gap-3">
+        <ShieldCheck
+          className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
+          aria-hidden="true"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="leading-relaxed">
+            <strong className="font-semibold text-slate-900">
+              Resultado educativo, não recomendação de compra ou venda.
+            </strong>{" "}
+            Dividendos passados não garantem proventos futuros — analise sempre
+            os fundamentos do ativo.
+          </p>
+
+          <details
+            className="group mt-2"
+            onToggle={(e) => {
+              if ((e.currentTarget as HTMLDetailsElement).open) {
+                trackEvent("assumptions_open", { tool_name: "preco_teto" });
+              }
+            }}
+          >
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-amber-800 hover:text-amber-900 [&::-webkit-details-marker]:hidden">
+              O que entra e o que fica de fora do cálculo
+              <ChevronDown
+                className="h-3.5 w-3.5 transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                  Entra no cálculo
+                </p>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-600">
+                  {INCLUDED.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+                  Fica de fora
+                </p>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-600">
+                  {PRECO_TETO_LIMITATIONS.map((item) => (
+                    <li key={item} className="first-letter:uppercase">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <p className="mt-3 text-xs leading-relaxed text-slate-600">
+              Confira as fórmulas de Bazin, Graham e Magic Number em{" "}
+              <a
+                href="#como-calculamos"
+                className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
+              >
+                como calculamos
+              </a>
+              .
+            </p>
+          </details>
+        </div>
+      </div>
+    </aside>
+  );
+}

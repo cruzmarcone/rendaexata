@@ -1,3 +1,11 @@
+import {
+  annualToMonthlyRate,
+  getRegressiveIRRate,
+  monthsToCalendarDays,
+} from "./tax";
+
+export { annualToMonthlyRate, getRegressiveIRRate, monthsToCalendarDays };
+
 export type AmortizationSystem = "SAC" | "PRICE";
 export type AmortizationStrategy = "REDUZIR_PRAZO" | "REDUZIR_PARCELA";
 export type VerdictWinner = "AMORTIZAR" | "INVESTIR" | "EMPATE";
@@ -72,39 +80,6 @@ export const DEFAULT_SIMULATION_INPUT: SimulationInput = {
   rentabilidadeAnual: 12.0,
   comImpostoRenda: true,
 };
-
-/**
- * Converte taxa de juros anual (% a.a.) para taxa mensal equivalente composta.
- * Fórmula: (1 + taxa_anual)^(1/12) - 1
- */
-export function annualToMonthlyRate(annualRatePercent: number): number {
-  if (!Number.isFinite(annualRatePercent) || annualRatePercent <= 0) {
-    return 0;
-  }
-  return Math.pow(1 + annualRatePercent / 100, 1 / 12) - 1;
-}
-
-/**
- * Retorna a alíquota da Tabela Regressiva de IR para Renda Fixa no Brasil.
- * - Até 180 dias: 22,5%
- * - De 181 a 360 dias: 20,0%
- * - De 361 a 720 dias: 17,5%
- * - Acima de 720 dias: 15,0%
- */
-export function getRegressiveIRRate(days: number): number {
-  if (days <= 180) return 0.225;
-  if (days <= 360) return 0.2;
-  if (days <= 720) return 0.175;
-  return 0.15;
-}
-
-/**
- * Converte meses de aplicação em dias corridos (ano de 365 dias).
- * Ex.: 6 meses ≈ 183 dias, 12 meses = 365 dias, 24 meses = 730 dias.
- */
-export function monthsToCalendarDays(months: number): number {
-  return Math.round((months * 365) / 12);
-}
 
 /**
  * Calcula a prestação fixa (PMT) na Tabela Price.

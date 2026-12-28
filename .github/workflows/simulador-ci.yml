@@ -1,4 +1,4 @@
-name: CI — Simulador Amortizar ou Investir
+name: CI — Calculadoras Renda Exata
 
 on:
   push:
@@ -6,13 +6,27 @@ on:
       - main
       - "feat/**"
     paths:
-      - "simulador-amortizacao/**"
+      - "calculadoras/**"
+      - "styles/**"
+      - "tailwind.static.config.js"
+      - "index.html"
+      - "sobre/**"
+      - "privacidade/**"
+      - "termos/**"
+      - "contato/**"
       - ".github/workflows/simulador-ci.yml"
   pull_request:
     branches:
       - main
     paths:
-      - "simulador-amortizacao/**"
+      - "calculadoras/**"
+      - "styles/**"
+      - "tailwind.static.config.js"
+      - "index.html"
+      - "sobre/**"
+      - "privacidade/**"
+      - "termos/**"
+      - "contato/**"
       - ".github/workflows/simulador-ci.yml"
   workflow_dispatch:
 
@@ -20,16 +34,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: simulador-ci-${{ github.ref }}
+  group: calculadoras-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build-and-test:
     name: Typecheck, Lint, Testes e Build Estático
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: simulador-amortizacao
 
     steps:
       - name: Baixar código do repositório
@@ -41,23 +52,31 @@ jobs:
           node-version: "20"
 
       - name: Instalar dependências
+        working-directory: calculadoras
         run: npm install
 
+      - name: Compilar Tailwind CSS estático das páginas do hub
+        run: ./calculadoras/node_modules/.bin/tailwindcss -c tailwind.static.config.js -i styles/static.css -o assets/styles.css --minify
+
       - name: Verificar tipos TypeScript
+        working-directory: calculadoras
         run: npm run typecheck
 
       - name: Executar ESLint
+        working-directory: calculadoras
         run: npm run lint
 
-      - name: Executar testes unitários (/lib/finance.ts)
+      - name: Executar testes unitários (Vitest)
+        working-directory: calculadoras
         run: npm test
 
       - name: Gerar build estático (Next.js export)
+        working-directory: calculadoras
         run: npm run build
 
       - name: Publicar artefato do build estático
         uses: actions/upload-artifact@v4
         with:
-          name: simulador-amortizacao-out
-          path: simulador-amortizacao/out
+          name: calculadoras-out
+          path: calculadoras/out
           retention-days: 14
