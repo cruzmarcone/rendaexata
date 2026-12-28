@@ -242,6 +242,14 @@ export function SimulatorClient() {
               </li>
               <li>
                 <a
+                  href="/sobre/"
+                  className="transition-colors hover:text-slate-900"
+                >
+                  Sobre
+                </a>
+              </li>
+              <li>
+                <a
                   href="/privacidade/"
                   className="transition-colors hover:text-slate-900"
                 >

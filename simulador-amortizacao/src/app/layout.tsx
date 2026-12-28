@@ -45,6 +45,21 @@ export const metadata: Metadata = {
     siteName: "Renda Exata",
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: "https://rendaexata.com.br/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Renda Exata — Simulador Amortizar Financiamento ou Investir",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Amortizar Financiamento ou Investir? | Renda Exata",
+    description:
+      "Simulador financeiro completo para comparar amortização (SAC/Price) vs investimento em Renda Fixa com cálculo de IR regressivo.",
+    images: ["https://rendaexata.com.br/og-image.png"],
   },
 };
 

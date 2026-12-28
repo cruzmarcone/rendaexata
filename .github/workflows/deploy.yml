@@ -31,6 +31,9 @@ jobs:
         working-directory: simulador-amortizacao
         run: npm install
 
+      - name: Compilar Tailwind CSS estático das páginas do hub
+        run: ./simulador-amortizacao/node_modules/.bin/tailwindcss -c tailwind.static.config.js -i styles/static.css -o assets/styles.css --minify
+
       - name: Verificar tipos, lint e testes da Ferramenta 1
         working-directory: simulador-amortizacao
         run: |
@@ -66,10 +69,14 @@ jobs:
             --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
             --exclude='.git/' \
             --exclude='.github/' \
+            --exclude='.agents/' \
+            --exclude='.agent/' \
             --exclude='.gitignore' \
             --exclude='README.md' \
             --exclude='.env*' \
             --exclude='*.bak' \
+            --exclude='styles/' \
+            --exclude='tailwind.static.config.js' \
             --exclude='node_modules/' \
             --exclude='simulador-amortizacao/' \
             --exclude='amortizar-ou-investir/' \

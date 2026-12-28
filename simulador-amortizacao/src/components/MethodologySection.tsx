@@ -72,18 +72,30 @@ export function MethodologySection() {
       className="mt-12 scroll-mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm"
     >
       <div className="max-w-3xl">
-        <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
-          Transparência
-        </span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
+            Transparência
+          </span>
+          <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+            Regras tributárias (IR regressivo) revisadas em 2026
+          </span>
+        </div>
         <h2
           id="como-calculamos-heading"
-          className="mt-1 text-xl sm:text-2xl font-bold text-slate-900"
+          className="mt-1.5 text-xl sm:text-2xl font-bold text-slate-900"
         >
           Como calculamos
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Tudo roda no seu navegador, com as fórmulas abaixo. Os exemplos usam
-          números fictícios e são gerados pelo mesmo código do simulador.
+          números fictícios e são gerados pelo mesmo código do simulador.{" "}
+          <a
+            href="/sobre/"
+            className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
+          >
+            Transparência editorial e sobre o projeto
+          </a>
+          .
         </p>
       </div>
 
