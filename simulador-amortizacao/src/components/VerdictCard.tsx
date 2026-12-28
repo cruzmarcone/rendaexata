@@ -2,19 +2,21 @@
 
 import React from "react";
 import { Award, CheckCircle2, Info, TrendingUp } from "lucide-react";
-import { SimulationResult } from "@/lib/finance";
+import { SimulationInput, SimulationResult } from "@/lib/finance";
 import {
   formatBRL,
   formatMonthsAsYearsAndMonths,
   formatPercent,
 } from "@/lib/formatters";
+import { ResultActions } from "./ResultActions";
 
 interface VerdictCardProps {
+  input: SimulationInput;
   result: SimulationResult;
   comImpostoRenda: boolean;
 }
 
-export function VerdictCard({ result, comImpostoRenda }: VerdictCardProps) {
+export function VerdictCard({ input, result, comImpostoRenda }: VerdictCardProps) {
   const isInvestir = result.vencedor === "INVESTIR";
   const isAmortizar = result.vencedor === "AMORTIZAR";
 
@@ -160,7 +162,9 @@ export function VerdictCard({ result, comImpostoRenda }: VerdictCardProps) {
         )}
       </div>
 
-      <div className="mt-4 flex items-center justify-end gap-1.5 border-t border-slate-200/60 pt-2.5 text-[11px] font-medium text-slate-400">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/60 pt-3">
+        <ResultActions input={input} result={result} />
+        <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
         <span
           className="flex h-4 w-4 items-center justify-center rounded bg-[#0F172A]"
           aria-hidden="true"
@@ -183,6 +187,7 @@ export function VerdictCard({ result, comImpostoRenda }: VerdictCardProps) {
           </svg>
         </span>
         <span className="tracking-tight">rendaexata.com.br</span>
+        </div>
       </div>
     </section>
   );

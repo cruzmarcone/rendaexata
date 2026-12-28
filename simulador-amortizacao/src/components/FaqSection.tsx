@@ -3,21 +3,24 @@ import React from "react";
 const FAQ_ITEMS = [
   {
     question:
-      "Qual a diferença entre Tabela SAC e Tabela Price na hora de amortizar?",
-    answer:
-      "Na Tabela SAC (Sistema de Amortização Constante), a parte da parcela que abate a dívida é fixa e os juros diminuem todos os meses, fazendo a prestação cair ao longo do tempo. Na Tabela Price, a prestação total é fixa: no início você paga proporcionalmente mais juros e amortiza menos o saldo devedor. Por isso, aportes extras na Price costumam gerar um impacto percentual ainda maior na redução de juros futuros.",
-  },
-  {
-    question:
-      "É melhor amortizar reduzindo o prazo ou reduzindo o valor da parcela?",
-    answer:
-      "Matematicamente, reduzir o prazo gera maior economia total de juros porque você mantém o ritmo de amortização original e elimina parcelas inteiras do final do contrato. Já reduzir a parcela diminui o compromisso mensal no orçamento imediato, sendo útil para quem busca folga no fluxo de caixa, embora mantenha a dívida ativa por mais tempo caso não faça novos aportes.",
-  },
-  {
-    question:
       "Como saber se vale mais a pena amortizar o financiamento ou investir em Renda Fixa?",
     answer:
-      "Compare o Custo Efetivo do financiamento (taxa anual) com a rentabilidade líquida do investimento após o Imposto de Renda. Em aplicações como CDB ou Tesouro Direto, o IR segue a tabela regressiva de 22,5% (até 180 dias) até 15% (acima de 720 dias) sobre o rendimento. Se o rendimento líquido anual superar os juros do financiamento, investir tende a construir mais patrimônio; caso contrário, amortizar é a escolha mais rentável e livre de risco.",
+      "Compare o Custo Efetivo Total (CET) do financiamento com a rentabilidade líquida do investimento após o Imposto de Renda, ambos ao ano. Em CDB ou Tesouro Direto, o IR segue a tabela regressiva de 22,5% (até 180 dias) a 15% (acima de 720 dias) sobre o rendimento. Se o rendimento líquido superar o custo da dívida, investir tende a construir mais patrimônio; caso contrário, amortizar é a escolha mais rentável e livre de risco.",
+  },
+  {
+    question: "A simulação considera seguros, tarifas e correção pela TR ou IPCA?",
+    answer:
+      "Não. O cálculo usa a taxa de juros informada, sem seguros obrigatórios (MIP e DFI), tarifas administrativas ou correção do saldo por TR ou IPCA. Para aproximar o custo real, informe a taxa do CET do seu contrato e, se houver indexador, some a projeção do índice à taxa.",
+  },
+  {
+    question: "O que significa o “ponto de virada” no resultado?",
+    answer:
+      "É o mês em que o saldo líquido acumulado no cenário Investir fica igual ou maior que o saldo devedor do financiamento sem aportes. A partir dali, você teria dinheiro suficiente para quitar a dívida à vista, se quisesse — mantendo a flexibilidade de decidir depois.",
+  },
+  {
+    question: "Posso usar o FGTS para amortizar o financiamento?",
+    answer:
+      "Em financiamentos habitacionais enquadrados no SFH, em geral é possível usar o saldo do FGTS para amortizar ou reduzir parcelas, respeitando regras como o intervalo mínimo de dois anos entre utilizações. Confira as condições com o seu banco. No simulador, informe o valor como Aporte Extra Único Hoje.",
   },
 ];
 
@@ -56,7 +59,7 @@ export function FaqSection() {
         </h2>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         {FAQ_ITEMS.map((item) => (
           <article
             key={item.question}

@@ -249,6 +249,8 @@
             <!-- Altere o href para "#ferramenta-1" se quiser rolar até o card em vez de abrir a rota -->
             <a
               href="./amortizar-ou-investir/"
+              data-ga-event="cta_click"
+              data-ga-location="hero"
               class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-center text-sm font-bold text-white shadow-sm transition-all duration-150 hover:bg-emerald-700 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:text-base whitespace-nowrap"
             >
               <span>Simular Amortização vs. Investimento</span>
@@ -257,13 +259,42 @@
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
+          </div>
 
-            <a
-              href="#ferramentas"
-              class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:text-base"
-            >
-              Ver todas as ferramentas
-            </a>
+          <!-- Caminhos diretos por intenção do visitante -->
+          <div class="mt-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              O que você quer resolver hoje?
+            </p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              <a
+                href="./amortizar-ou-investir/"
+                data-ga-event="select_intent"
+                data-ga-intent="financiamento"
+                class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-800 shadow-sm transition-colors hover:border-emerald-500 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:text-sm"
+              >
+                Tenho um financiamento
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#ferramenta-2"
+                data-ga-event="select_intent"
+                data-ga-intent="investimentos"
+                class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:text-sm"
+              >
+                Quero comparar investimentos
+                <span class="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-500">Em breve</span>
+              </a>
+              <a
+                href="#ferramenta-3"
+                data-ga-event="select_intent"
+                data-ga-intent="acoes_fiis"
+                class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:text-sm"
+              >
+                Quero calcular preço de ações ou FIIs
+                <span class="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-500">Em breve</span>
+              </a>
+            </div>
           </div>
 
           <!-- Micro-sinais de confiança (zero poluição) -->
@@ -425,6 +456,8 @@
 
             <a
               href="./amortizar-ou-investir/"
+              data-ga-event="cta_click"
+              data-ga-location="tool_card"
               class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
             >
               <span>Abrir Simulador</span>
@@ -436,7 +469,7 @@
           </article>
 
           <!-- CARD 2: PRÓXIMO LANÇAMENTO -->
-          <article class="flex flex-col rounded-2xl border border-slate-200 bg-white/90 p-6 opacity-90 shadow-soft transition-opacity hover:opacity-100 sm:p-7">
+          <article id="ferramenta-2" class="flex flex-col rounded-2xl border border-slate-200 bg-white/90 p-6 opacity-90 shadow-soft transition-opacity hover:opacity-100 sm:p-7">
             <div class="mb-5 flex items-center justify-between gap-2">
               <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">
                 Em Breve
@@ -475,17 +508,26 @@
               </li>
             </ul>
 
-            <button
-              type="button"
-              disabled
-              class="mt-7 inline-flex w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-500"
+            <!-- Lista de espera sem backend: abre o e-mail do visitante com a mensagem pronta -->
+            <a
+              href="mailto:contato@rendaexata.com.br?subject=Avise-me%3A%20Comparador%20Real%20de%20Renda%20Fixa&amp;body=Ol%C3%A1%21%20Quero%20receber%20um%20aviso%20por%20e-mail%20quando%20a%20ferramenta%20%22Comparador%20Real%20de%20Renda%20Fixa%22%20for%20lan%C3%A7ada%20no%20RendaExata."
+              data-ga-event="waitlist_click"
+              data-ga-tool="renda_fixa"
+              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2"
             >
-              Em desenvolvimento
-            </button>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+              Avise-me no lançamento
+            </a>
+            <p class="mt-2 text-center text-[11px] leading-snug text-slate-500">
+              Em desenvolvimento · abre seu e-mail com a mensagem pronta, sem cadastro.
+            </p>
           </article>
 
           <!-- CARD 3: PRÓXIMO LANÇAMENTO -->
-          <article class="flex flex-col rounded-2xl border border-slate-200 bg-white/90 p-6 opacity-90 shadow-soft transition-opacity hover:opacity-100 sm:p-7">
+          <article id="ferramenta-3" class="flex flex-col rounded-2xl border border-slate-200 bg-white/90 p-6 opacity-90 shadow-soft transition-opacity hover:opacity-100 sm:p-7">
             <div class="mb-5 flex items-center justify-between gap-2">
               <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">
                 Em Breve
@@ -525,13 +567,21 @@
               </li>
             </ul>
 
-            <button
-              type="button"
-              disabled
-              class="mt-7 inline-flex w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-500"
+            <a
+              href="mailto:contato@rendaexata.com.br?subject=Avise-me%3A%20Calculadora%20de%20Pre%C3%A7o%20Teto%20%28A%C3%A7%C3%B5es%20e%20FIIs%29&amp;body=Ol%C3%A1%21%20Quero%20receber%20um%20aviso%20por%20e-mail%20quando%20a%20ferramenta%20%22Calculadora%20de%20Pre%C3%A7o%20Teto%20%28A%C3%A7%C3%B5es%20e%20FIIs%29%22%20for%20lan%C3%A7ada%20no%20RendaExata."
+              data-ga-event="waitlist_click"
+              data-ga-tool="preco_teto"
+              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2"
             >
-              Em desenvolvimento
-            </button>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+              Avise-me no lançamento
+            </a>
+            <p class="mt-2 text-center text-[11px] leading-snug text-slate-500">
+              Em desenvolvimento · abre seu e-mail com a mensagem pronta, sem cadastro.
+            </p>
           </article>
         </div>
       </div>
@@ -585,6 +635,14 @@
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
               Nada de contas aproximadas de cabeça. Usamos juros compostos, taxas equivalentes mensais/anuais, tabelas SAC e Price e a alíquota correta de Imposto de Renda.
             </p>
+            <a
+              href="./amortizar-ou-investir/#como-calculamos"
+              data-ga-event="cta_click"
+              data-ga-location="metodologia"
+              class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              Veja como calculamos <span aria-hidden="true">→</span>
+            </a>
           </div>
 
           <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
@@ -731,6 +789,20 @@
     (function () {
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Eventos anônimos de clique (GA4): apenas rótulos fixos definidos em data-ga-*
+      document.querySelectorAll('[data-ga-event]').forEach((el) => {
+        el.addEventListener('click', () => {
+          if (typeof window.gtag !== 'function') return;
+          const params = {};
+          Object.keys(el.dataset).forEach((key) => {
+            if (key !== 'gaEvent' && key.startsWith('ga')) {
+              params[key.slice(2).toLowerCase()] = el.dataset[key];
+            }
+          });
+          window.gtag('event', el.dataset.gaEvent, params);
+        });
+      });
 
       const menuBtn = document.getElementById('menuBtn');
       const mobileMenu = document.getElementById('mobileMenu');

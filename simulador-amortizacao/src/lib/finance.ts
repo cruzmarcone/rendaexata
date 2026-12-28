@@ -99,6 +99,14 @@ export function getRegressiveIRRate(days: number): number {
 }
 
 /**
+ * Converte meses de aplicação em dias corridos (ano de 365 dias).
+ * Ex.: 6 meses ≈ 183 dias, 12 meses = 365 dias, 24 meses = 730 dias.
+ */
+export function monthsToCalendarDays(months: number): number {
+  return Math.round((months * 365) / 12);
+}
+
+/**
  * Calcula a prestação fixa (PMT) na Tabela Price.
  */
 export function calculatePricePayment(
@@ -136,7 +144,7 @@ function evaluateTranches(
     const valorBruto = tranche.valor * Math.pow(1 + taxaMensalInv, idadeMeses);
     const rendimento = Math.max(0, valorBruto - tranche.valor);
     const aliquota = comImpostoRenda
-      ? getRegressiveIRRate(idadeMeses * 30)
+      ? getRegressiveIRRate(monthsToCalendarDays(idadeMeses))
       : 0;
     const impostoTranche = rendimento * aliquota;
     const valorLiquido = valorBruto - impostoTranche;

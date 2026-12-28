@@ -27,9 +27,15 @@ export function formatBRLCompact(value: number): string {
   return brlCompactFormatter.format(value);
 }
 
-export function formatPercent(value: number): string {
-  if (!Number.isFinite(value)) return "0,00%";
-  return `${percentFormatter.format(value)}%`;
+export function formatPercent(value: number, fractionDigits = 2): string {
+  const formatter =
+    fractionDigits === 2
+      ? percentFormatter
+      : new Intl.NumberFormat("pt-BR", {
+          minimumFractionDigits: fractionDigits,
+          maximumFractionDigits: fractionDigits,
+        });
+  return `${formatter.format(Number.isFinite(value) ? value : 0)}%`;
 }
 
 export function formatMonthsAsYearsAndMonths(totalMonths: number): string {
