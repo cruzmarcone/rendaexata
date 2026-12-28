@@ -118,7 +118,7 @@ export function SimulatorClient() {
 
         <FaqSection />
 
-        <footer className="mt-10 border-t border-slate-200/80 pt-6 text-center text-xs leading-relaxed text-slate-500 space-y-2">
+        <footer className="mt-10 border-t border-slate-200/80 pt-6 text-center text-xs leading-relaxed text-slate-500 space-y-3">
           <p>
             Simulação com conversão composta de taxas anuais para mensais. Não
             considera seguros (MIP/DFI), taxas administrativas ou TR/IPCA do
@@ -133,6 +133,39 @@ export function SimulatorClient() {
             educativo e informativo, não constituindo recomendação de
             investimento ou consultoria financeira.
           </p>
+          <nav aria-label="Links institucionais" className="pt-2">
+            <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
+              <li>
+                <a href="/" className="transition-colors hover:text-slate-900">
+                  Início
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/privacidade/"
+                  className="transition-colors hover:text-slate-900"
+                >
+                  Política de Privacidade
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/termos/"
+                  className="transition-colors hover:text-slate-900"
+                >
+                  Termos de Uso
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contato/"
+                  className="transition-colors hover:text-slate-900"
+                >
+                  Contato
+                </a>
+              </li>
+            </ul>
+          </nav>
         </footer>
       </main>
     </div>
