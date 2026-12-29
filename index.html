@@ -214,16 +214,15 @@
             Descubra se vale a pena amortizar seu financiamento, compare investimentos de renda fixa pós-IR e inflação e calcule o preço teto de ações e FIIs — grátis e sem cadastro.
           </p>
 
-          <!-- Botão CTA principal apontando para a Ferramenta 1 -->
+          <!-- Botão CTA da hero levando para as 3 calculadoras -->
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <!-- Altere o href para "#ferramenta-1" se quiser rolar até o card em vez de abrir a rota -->
             <a
-              href="./amortizar-ou-investir/"
+              href="#ferramentas"
               data-ga-event="cta_click"
               data-ga-location="hero"
               class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-center text-sm font-bold text-white shadow-sm transition-all duration-150 hover:bg-emerald-700 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:text-base whitespace-nowrap"
             >
-              <span>Simular Amortização vs. Investimento</span>
+              <span>Explorar as 3 Calculadoras</span>
               <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -243,7 +242,7 @@
                 data-ga-intent="financiamento"
                 class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-800 shadow-sm transition-colors hover:border-emerald-500 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:text-sm"
               >
-                Tenho um financiamento
+                Amortizar financiamento
                 <span aria-hidden="true">→</span>
               </a>
               <a
@@ -252,7 +251,7 @@
                 data-ga-intent="investimentos"
                 class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-800 shadow-sm transition-colors hover:border-emerald-500 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:text-sm"
               >
-                Quero comparar investimentos
+                Comparar renda fixa
                 <span aria-hidden="true">→</span>
               </a>
               <a
@@ -261,14 +260,8 @@
                 data-ga-intent="acoes_fiis"
                 class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-800 shadow-sm transition-colors hover:border-emerald-500 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:text-sm"
               >
-                Quero calcular preço de ações ou FIIs
+                Preço teto de ações e FIIs
                 <span aria-hidden="true">→</span>
-              </a>
-              <a
-                href="#ferramentas"
-                class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:text-sm"
-              >
-                Ver as 3 calculadoras
               </a>
             </div>
           </div>
@@ -296,62 +289,84 @@
           </ul>
         </div>
 
-        <!-- Coluna Direita: Prévia visual ilustrativa estilo fintech -->
+        <!-- Coluna Direita: Acesso rápido às 3 calculadoras -->
         <div class="lg:col-span-5">
           <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  Prévia ilustrativa · Ferramenta 1
-                </p>
-                <p class="mt-0.5 text-sm font-bold text-slate-900">
-                  Amortizar (Prazo) vs. Investir
-                </p>
-              </div>
-              <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-                SAC · IR 15%
-              </span>
+            <div class="border-b border-slate-100 pb-3.5">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Acesso Rápido
+              </p>
+              <p class="mt-0.5 text-sm font-bold text-slate-900">
+                Calculadoras Renda Exata
+              </p>
             </div>
 
-            <div class="mt-4 space-y-3">
-              <!-- Cenário A -->
-              <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5">
-                <div class="flex items-center justify-between text-xs font-medium text-emerald-900">
-                  <span>Amortizar financiamento (reduzindo prazo)</span>
-                  <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                    Exemplo
-                  </span>
+            <div class="mt-4 space-y-2.5">
+              <a
+                href="./amortizar-ou-investir/"
+                data-ga-event="cta_click"
+                data-ga-location="hero_panel_amortizacao"
+                class="group flex items-center gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all hover:border-emerald-400 hover:bg-emerald-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5" />
+                    <path d="M5 9.5V20h14V9.5" />
+                    <path d="M9 20v-6h6v6" />
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-bold text-slate-900 group-hover:text-emerald-800">
+                    Amortizar ou Investir
+                  </p>
+                  <p class="mt-0.5 text-xs text-slate-500">SAC · Price · IR regressivo</p>
                 </div>
-                <p class="tabular-nums mt-1.5 text-xl font-extrabold text-slate-900">
-                  Taxa efetiva vs. ganho líquido
-                </p>
-                <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-emerald-100">
-                  <div class="h-full w-[78%] rounded-full bg-emerald-500"></div>
-                </div>
-              </div>
+                <span class="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-600" aria-hidden="true">→</span>
+              </a>
 
-              <!-- Cenário B -->
-              <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
-                <div class="flex items-center justify-between text-xs font-medium text-slate-600">
-                  <span>Investir em Renda Fixa (descontado IR)</span>
-                  <span class="text-[11px] text-slate-500">Tabela regressiva</span>
+              <a
+                href="./comparador-renda-fixa/"
+                data-ga-event="cta_click"
+                data-ga-location="hero_panel_renda_fixa"
+                class="group flex items-center gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all hover:border-emerald-400 hover:bg-emerald-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18" />
+                    <path d="m7 14 4-4 4 3 5-6" />
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-bold text-slate-900 group-hover:text-emerald-800">
+                    Comparador de Renda Fixa
+                  </p>
+                  <p class="mt-0.5 text-xs text-slate-500">CDB · LCI/LCA · IPCA+</p>
                 </div>
-                <p class="tabular-nums mt-1.5 text-xl font-extrabold text-slate-700">
-                  Líquido real no vencimento
-                </p>
-                <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200">
-                  <div class="h-full w-[64%] rounded-full bg-slate-400"></div>
+                <span class="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-600" aria-hidden="true">→</span>
+              </a>
+
+              <a
+                href="./preco-teto-acoes-fiis/"
+                data-ga-event="cta_click"
+                data-ga-location="hero_panel_preco_teto"
+                class="group flex items-center gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all hover:border-emerald-400 hover:bg-emerald-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v8" />
+                    <path d="M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2c0 2-5 1.5-5 3.5 0 1.1 1.1 2 2.5 2s2.5-.9 2.5-2" />
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-bold text-slate-900 group-hover:text-emerald-800">
+                    Preço Teto &amp; Bola de Neve
+                  </p>
+                  <p class="mt-0.5 text-xs text-slate-500">Bazin · Graham · Magic Number</p>
                 </div>
-              </div>
+                <span class="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-600" aria-hidden="true">→</span>
+              </a>
             </div>
-
-            <a
-              href="./amortizar-ou-investir/"
-              class="mt-4 flex items-center justify-between rounded-xl bg-slate-900 px-4 py-3 text-xs text-slate-200 transition-colors hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
-            >
-              <span>Saiba exatamente qual opção economiza mais</span>
-              <span class="font-bold text-emerald-400">→</span>
-            </a>
           </div>
         </div>
       </div>
@@ -375,29 +390,22 @@
         </div>
 
         <div class="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          <!-- CARD 1: FERRAMENTA PRINCIPAL (Destaque) -->
+          <!-- CARD 1: AMORTIZAR FINANCIAMENTO OU INVESTIR -->
           <article
             id="ferramenta-1"
-            class="relative flex flex-col rounded-2xl border-2 border-emerald-500 bg-white p-6 shadow-featured sm:p-7"
+            class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-all hover:border-emerald-300 hover:shadow-md sm:p-7"
           >
-            <!-- Selo Principal -->
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-                Disponível
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5 12 3l9 7.5" />
+                  <path d="M5 9.5V20h14V9.5" />
+                  <path d="M9 20v-6h6v6" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Financiamento
               </span>
-              <span class="rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
-                Principal
-              </span>
-            </div>
-
-            <!-- Ícone -->
-            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600" aria-hidden="true">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10.5 12 3l9 7.5" />
-                <path d="M5 9.5V20h14V9.5" />
-                <path d="M9 20v-6h6v6" />
-              </svg>
             </div>
 
             <h3 class="text-xl font-bold leading-snug tracking-tight text-slate-900">
@@ -434,7 +442,7 @@
               href="./amortizar-ou-investir/"
               data-ga-event="cta_click"
               data-ga-location="tool_card"
-              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
             >
               <span>Abrir Simulador</span>
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -445,19 +453,17 @@
           </article>
 
           <!-- CARD 2: COMPARADOR REAL DE RENDA FIXA -->
-          <article id="ferramenta-2" class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-shadow hover:shadow-md sm:p-7">
-            <div class="mb-5 flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-                Disponível
+          <article id="ferramenta-2" class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-all hover:border-emerald-300 hover:shadow-md sm:p-7">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="m7 14 4-4 4 3 5-6" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Renda Fixa
               </span>
-            </div>
-
-            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600" aria-hidden="true">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18" />
-                <path d="m7 14 4-4 4 3 5-6" />
-              </svg>
             </div>
 
             <h3 class="text-xl font-bold leading-snug tracking-tight text-slate-900">
@@ -493,7 +499,7 @@
               href="./comparador-renda-fixa/"
               data-ga-event="cta_click"
               data-ga-location="tool_card_renda_fixa"
-              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
             >
               <span>Abrir Comparador</span>
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -504,20 +510,18 @@
           </article>
 
           <!-- CARD 3: CALCULADORA DE PREÇO TETO E BOLA DE NEVE -->
-          <article id="ferramenta-3" class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-shadow hover:shadow-md sm:p-7">
-            <div class="mb-5 flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-                Disponível
+          <article id="ferramenta-3" class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-all hover:border-emerald-300 hover:shadow-md sm:p-7">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8v8" />
+                  <path d="M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2c0 2-5 1.5-5 3.5 0 1.1 1.1 2 2.5 2s2.5-.9 2.5-2" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Ações &amp; FIIs
               </span>
-            </div>
-
-            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600" aria-hidden="true">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 8v8" />
-                <path d="M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2c0 2-5 1.5-5 3.5 0 1.1 1.1 2 2.5 2s2.5-.9 2.5-2" />
-              </svg>
             </div>
 
             <h3 class="text-xl font-bold leading-snug tracking-tight text-slate-900">
@@ -553,7 +557,7 @@
               href="./preco-teto-acoes-fiis/"
               data-ga-event="cta_click"
               data-ga-location="tool_card_preco_teto"
-              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+              class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
             >
               <span>Abrir Calculadora</span>
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -610,17 +614,17 @@
                 <path d="M14 16h2" />
               </svg>
             </div>
-            <h3 class="text-base font-bold text-slate-900">Matemática Real</h3>
+            <h3 class="text-base font-bold text-slate-900">Fórmulas Abertas e Auditáveis</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
-              Nada de contas aproximadas de cabeça. Usamos juros compostos, taxas equivalentes mensais/anuais, tabelas SAC e Price e a alíquota correta de Imposto de Renda.
+              Tabelas SAC e Price, IR regressivo, IOF oficial, desconto do IPCA (Fisher), Bazin, Graham e Magic Number — com código aberto e testes automatizados.
             </p>
             <a
-              href="./amortizar-ou-investir/#como-calculamos"
+              href="./sobre/"
               data-ga-event="cta_click"
               data-ga-location="metodologia"
               class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
             >
-              Veja como calculamos <span aria-hidden="true">→</span>
+              Veja metodologia e referências <span aria-hidden="true">→</span>
             </a>
           </div>
 
@@ -692,17 +696,23 @@
             </p>
           </div>
 
-          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div class="mt-6 grid gap-4 sm:grid-cols-3">
             <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
               <h3 class="text-sm font-bold text-slate-900">Financiamento: SAC, Price e taxa efetiva</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
-                Use a <strong>taxa efetiva de juros</strong> do contrato na simulação — o <strong>CET</strong> inclui tarifas já pagas e seguro DFI que não caem com a amortização. Em geral, reduzir o <strong>prazo</strong> economiza mais juros do que reduzir a parcela.
+                Use a <strong>taxa efetiva de juros</strong> do contrato — o <strong>CET</strong> inclui tarifas já pagas e seguro DFI que não caem ao amortizar. Em geral, reduzir o <strong>prazo</strong> economiza mais juros.
               </p>
             </div>
             <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
-              <h3 class="text-sm font-bold text-slate-900">Investimentos: IR regressivo e inflação</h3>
+              <h3 class="text-sm font-bold text-slate-900">Renda Fixa: IR, IOF e IPCA</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
-                Um CDB de 100% do CDI sofre desconto de <strong>22,5% a 15%</strong> de Imposto de Renda conforme o prazo, enquanto LCI e LCA são isentas. Além disso, o ganho verdadeiro é sempre o que sobra acima do <strong>IPCA</strong>.
+                CDB sofre desconto de <strong>22,5% a 15%</strong> de IR (além de IOF abaixo de 30 dias), enquanto LCI e LCA são isentas. O ganho real é sempre o que sobra acima do <strong>IPCA</strong>.
+              </p>
+            </div>
+            <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+              <h3 class="text-sm font-bold text-slate-900">Ações e FIIs: Bazin, Graham e Magic Number</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Avalie a margem de segurança pelo dividendo mínimo desejado (<strong>Bazin</strong>) e múltiplos defensivos (<strong>Graham</strong>, para ações) e veja quando os proventos compram novas cotas sozinhos.
               </p>
             </div>
           </div>
