@@ -4,11 +4,12 @@
 
   function applyConsent(choice) {
     if (typeof window.gtag !== "function") return;
+    var val = choice === "accepted" ? "granted" : "denied";
     window.gtag("consent", "update", {
-      analytics_storage: choice === "accepted" ? "granted" : "denied",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
+      analytics_storage: val,
+      ad_storage: val,
+      ad_user_data: val,
+      ad_personalization: val,
     });
   }
 
@@ -48,12 +49,12 @@
     wrapper.innerHTML =
       '<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">' +
       '<p class="text-xs leading-relaxed text-slate-600 sm:text-sm">' +
-      'Os cálculos rodam 100% no seu navegador. Usamos apenas cookies anônimos de medição (Google Analytics 4, sem valores financeiros) se você permitir. Veja a ' +
+      'Os cálculos rodam 100% no seu navegador. Com sua permissão, usamos cookies de medição (GA4, sem valores financeiros) e publicidade (Google AdSense) para manter o site gratuito. Veja a ' +
       '<a href="' + privacyHref + '" class="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800">Política de Privacidade</a>.' +
       "</p>" +
       '<div class="flex shrink-0 flex-wrap items-center gap-2">' +
       '<button type="button" data-cookie-choice="essential" class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:flex-none">Apenas essenciais</button>' +
-      '<button type="button" data-cookie-choice="accepted" class="flex-1 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 sm:flex-none">Aceitar medição</button>' +
+      '<button type="button" data-cookie-choice="accepted" class="flex-1 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 sm:flex-none">Aceitar cookies</button>' +
       "</div>" +
       "</div>";
 

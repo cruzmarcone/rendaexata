@@ -18,13 +18,20 @@
     });
     try {
       if (localStorage.getItem('rendaexata_cookie_consent') === 'accepted') {
-        gtag('consent', 'update', { analytics_storage: 'granted' });
+        gtag('consent', 'update', {
+          analytics_storage: 'granted',
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted'
+        });
       }
     } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-C3QP3M9JXK');
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"></script>
+  <meta name="google-adsense-account" content="ca-pub-5641243092798094" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5641243092798094" crossorigin="anonymous"></script>
   <script src="../assets/cookies.js" defer></script>
 
   <title>Política de Privacidade | RendaExata</title>
@@ -135,7 +142,7 @@
             Para melhorar as calculadoras, também registramos <strong>eventos anônimos de interação</strong>, como “simulação iniciada”, nome do campo alterado (por exemplo, “prazo restante”), opção escolhida (SAC ou Price, reduzir prazo ou parcela), visualização do resultado e cliques em “Copiar resumo” ou “Baixar simulação”. <strong>Os valores financeiros que você digita (saldo devedor, taxas, aportes e resultados em reais) nunca são enviados</strong> ao Google Analytics nem a qualquer outro serviço.
           </p>
           <p class="mt-2">
-            Adotamos o <strong>Google Consent Mode v2</strong>: cookies de análise (Google Analytics 4) começam <strong>desativados por padrão</strong> e só são habilitados se você clicar em <em>“Aceitar medição”</em> no aviso exibido na primeira visita. Você pode alterar ou revogar sua escolha a qualquer momento pelo botão <strong>“Preferências de cookies”</strong> no rodapé de qualquer página.
+            Adotamos o <strong>Google Consent Mode v2</strong>: cookies de análise (Google Analytics 4) e de publicidade (Google AdSense) começam <strong>desativados por padrão</strong> e só são habilitados se você clicar em <em>“Aceitar cookies”</em> no aviso exibido na primeira visita. Você pode alterar ou revogar sua escolha a qualquer momento pelo botão <strong>“Preferências de cookies”</strong> no rodapé de qualquer página.
           </p>
           <p class="mt-2">
             Esses dados estatísticos são utilizados exclusivamente para melhorar o desempenho, a precisão e a usabilidade das nossas ferramentas.

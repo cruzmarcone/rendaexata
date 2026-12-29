@@ -9,11 +9,12 @@ function applyConsent(choice: ConsentChoice) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") {
     return;
   }
+  const value = choice === "accepted" ? "granted" : "denied";
   window.gtag("consent", "update", {
-    analytics_storage: choice === "accepted" ? "granted" : "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
+    analytics_storage: value,
+    ad_storage: value,
+    ad_user_data: value,
+    ad_personalization: value,
   });
 }
 
@@ -60,9 +61,9 @@ export function CookieConsentBanner() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
         <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-          Os cálculos rodam 100% no seu navegador. Usamos apenas cookies
-          anônimos de medição (Google Analytics 4, sem valores financeiros) se
-          você permitir. Veja a{" "}
+          Os cálculos rodam 100% no seu navegador. Com sua permissão, usamos
+          cookies de medição (GA4, sem valores financeiros) e publicidade
+          (Google AdSense) para manter o site gratuito. Veja a{" "}
           <a
             href="/privacidade/"
             className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
@@ -84,7 +85,7 @@ export function CookieConsentBanner() {
             onClick={() => choose("accepted")}
             className="flex-1 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 sm:flex-none"
           >
-            Aceitar medição
+            Aceitar cookies
           </button>
         </div>
       </div>

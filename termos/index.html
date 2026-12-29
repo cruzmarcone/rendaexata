@@ -18,13 +18,20 @@
     });
     try {
       if (localStorage.getItem('rendaexata_cookie_consent') === 'accepted') {
-        gtag('consent', 'update', { analytics_storage: 'granted' });
+        gtag('consent', 'update', {
+          analytics_storage: 'granted',
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted'
+        });
       }
     } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-C3QP3M9JXK');
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"></script>
+  <meta name="google-adsense-account" content="ca-pub-5641243092798094" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5641243092798094" crossorigin="anonymous"></script>
   <script src="../assets/cookies.js" defer></script>
 
   <title>Termos de Uso | RendaExata</title>
