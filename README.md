@@ -39,23 +39,23 @@ Fontes de dados que valem para esta arquitetura:
 | Buscas no Google, impressões e posição | **Google Search Console** (enviar `https://rendaexata.com.br/sitemap.xml`) |
 | Disponibilidade e erros 404/5xx | Logs do servidor web no VPS (ex.: `/var/log/nginx/access.log`; opcional: `goaccess`) |
 
-### Eventos GA4 (sem valores financeiros)
+### Eventos GA4 (sem valores financeiros) e Consent Mode v2
 
-Nenhum valor digitado (saldo, taxas, aportes, resultados em R$) é enviado. `trackEvent` (`calculadoras/src/lib/analytics.ts`) aceita apenas textos e booleanos.
+Adotamos **Google Consent Mode v2** com chave única `rendaexata_cookie_consent` em `localStorage` (`"accepted"` ou `"essential"`):
+- Por padrão, `analytics_storage`, `ad_storage`, `ad_user_data` e `ad_personalization` iniciam como **`denied`**.
+- O usuário pode aceitar medição ou manter apenas cookies essenciais no banner discreto, além de alterar/revogar sua escolha a qualquer momento pelo botão **"Preferências de cookies"** no rodapé de qualquer página.
+
+Nenhum valor digitado (saldo, taxas, aportes, dividendos ou resultados em R$) é enviado. `trackEvent` (`calculadoras/src/lib/analytics.ts`) usa tipagem estrita (`AnalyticsEventMap`) aceitando apenas chaves permitidas, valores literais/categóricos e booleanos.
 
 | Evento | Parâmetros | Quando dispara |
 | --- | --- | --- |
-| `simulation_start` | `first_field` | Primeira alteração no formulário |
-| `simulation_field_change` | `field_name`, `option_value` (só SAC/Price, prazo/parcela, IR) | 1ª alteração de cada campo numérico; toda troca de opção; `reset_defaults` |
-| `simulation_result_view` | `verdict`, `sistema`, `estrategia`, `com_ir` | Após interagir, quando o veredito fica visível na tela |
-| `simulation_summary_copy` | `success` | Clique em "Copiar resumo" |
-| `simulation_summary_download` | `format` | Clique em "Baixar simulação (planilha)" |
-| `assumptions_open` | — | Abriu "O que entra e o que fica de fora" |
-| `guide_cta_click` | `guide_topic` | CTA dos blocos do Guia rápido |
-| `select_intent` / `cta_click` / `waitlist_click` (home) | `intent` / `location` / `tool` | Cliques na página inicial |
+| `simulation_start` | `tool_name`, `first_field` | Primeira alteração no formulário |
+| `simulation_field_change` | `tool_name`, `field_name`, `option_value` (campos de opção/toggle) | 1ª alteração de cada campo numérico; toda troca de opção; `reset_defaults` |
+| `simulation_result_view` | Amortização: `tool_name`, `verdict`, `sistema`, `estrategia`, `com_ir` · Renda Fixa: `tool_name`, `winner_exempt`, `winner_modality`, `unidade_prazo` · Preço Teto: `tool_name`, `tipo_ativo`, `status_bazin`, `modo_dividendo` | Após interagir, quando o card de resultado fica visível |
+| `simulation_summary_copy` | `tool_name`, `success` | Clique em "Copiar resumo" |
+| `simulation_summary_download` | `tool_name`, `format` | Clique em "Baixar simulação (planilha)" |
+| `assumptions_open` | `tool_name` | Abriu "O que entra e o que fica de fora" |
+| `guide_cta_click` | `tool_name`, `guide_topic` | CTA dos blocos do Guia rápido |
+| `select_intent` / `cta_click` (home) | `intent` / `location` | Cliques na página inicial |
 
-Para usar os parâmetros nos relatórios, cadastre-os em GA4 → Administrador → *Definições personalizadas* → Dimensões personalizadas (escopo **Evento**). Funil sugerido: `page_view` (simulador) → `simulation_start` → `simulation_result_view` → `simulation_summary_copy`/`download`.
-
-### Lista de espera das próximas ferramentas
-
-Como o site é estático (sem backend/banco no deploy), o "Avise-me no lançamento" abre um `mailto:` com assunto pronto para `contato@rendaexata.com.br`. Basta filtrar a caixa de entrada pelo assunto "Avise-me:" no lançamento.
+Para usar os parâmetros nos relatórios, cadastre-os em GA4 → Administrador → *Definições personalizadas* → Dimensões personalizadas (escopo **Evento**): além dos 13 iniciais da Ferramenta 1, os 7 parâmetros multi-ferramenta são `tool_name`, `winner_exempt`, `winner_modality`, `unidade_prazo`, `tipo_ativo`, `status_bazin` e `modo_dividendo`. Funil sugerido: `page_view` → `simulation_start` → `simulation_result_view` → `simulation_summary_copy`/`download` (detalhado por `tool_name`).
