@@ -52,7 +52,7 @@ const SOFTWARE_APP_JSON_LD = {
   "@type": "SoftwareApplication",
   name: "Comparador Real de Renda Fixa (Pós-IR e Inflação)",
   description:
-    "Compare CDB, LCI/LCA e Tesouro IPCA+ lado a lado com IR regressivo, IOF para prazos menores que 30 dias, desconto do IPCA e cálculo exato de taxa equivalente.",
+    "Compare CDB, LCI/LCA e Tesouro IPCA+ lado a lado com IR regressivo, IOF para prazos menores que 30 dias, desconto do IPCA e taxa equivalente considerando cada aporte.",
   url: "https://rendaexata.com.br/comparador-renda-fixa/",
   applicationCategory: "FinanceApplication",
   operatingSystem: "Web",
@@ -86,7 +86,7 @@ export default function ComparadorRendaFixaPage() {
         subtitle="Coloque CDB, LCI/LCA e Tesouro IPCA+ lado a lado com IR regressivo, IOF, inflação (IPCA) e taxa equivalente líquida"
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:py-8 lg:pb-8">
         <RendaFixaClient />
         <RendaFixaMethodology />
         <RendaFixaGuide />

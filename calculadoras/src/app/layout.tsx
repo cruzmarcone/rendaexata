@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { CookieConsentBanner } from "@/components/shared/CookieConsentBanner";
 import "./globals.css";
 
 const inter = Inter({
@@ -43,19 +44,32 @@ export default function RootLayout({
       className={`${inter.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen bg-slate-50 font-sans text-slate-900">
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="ga4-consent-default" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              analytics_storage: 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              wait_for_update: 500
+            });
+            try {
+              if (localStorage.getItem('rendaexata_cookie_consent') === 'accepted') {
+                gtag('consent', 'update', { analytics_storage: 'granted' });
+              }
+            } catch (e) {}
             gtag('js', new Date());
             gtag('config', 'G-C3QP3M9JXK');
           `}
         </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"
+          strategy="afterInteractive"
+        />
         {children}
+        <CookieConsentBanner />
       </body>
     </html>
   );

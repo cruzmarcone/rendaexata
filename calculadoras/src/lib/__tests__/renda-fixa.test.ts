@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  annualRatePercentToCdiPercent,
   annualToBusinessDailyRate,
   annualToCalendarDailyRate,
   annualToMonthlyRate,
@@ -7,6 +8,7 @@ import {
   calculateEquivalentExemptForTaxed,
   calculateRealRatePercent,
   calculateTitleTaxes,
+  cdiPercentToAnnualRatePercent,
   DEFAULT_RENDA_FIXA_INPUT,
   getIOFRate,
   getRegressiveIRRate,
@@ -25,6 +27,17 @@ describe("conversões de taxa (Renda Fixa)", () => {
     expect(Math.pow(1 + rM, 12) - 1).toBeCloseTo(annual / 100, 10);
     expect(Math.pow(1 + rDu, 252) - 1).toBeCloseTo(annual / 100, 10);
     expect(Math.pow(1 + rDc, 365) - 1).toBeCloseTo(annual / 100, 10);
+  });
+
+  it("aplica capitalização diária B3/ANBIMA (252 d.u.) para % do CDI e seu inverso", () => {
+    // 110% de 13,25% a.a. em base 252 d.u. (fórmula B3/ANBIMA independente)
+    const expected = (Math.pow(1 + (Math.pow(1.1325, 1 / 252) - 1) * 1.1, 252) - 1) * 100;
+    const effective = cdiPercentToAnnualRatePercent(13.25, 110);
+    expect(effective).toBeGreaterThan(13.25 * 1.1);
+    expect(effective).toBeCloseTo(expected, 10);
+    expect(annualRatePercentToCdiPercent(effective, 13.25)).toBeCloseTo(110, 8);
+    expect(cdiPercentToAnnualRatePercent(13.25, 100)).toBeCloseTo(13.25, 10);
+    expect(cdiPercentToAnnualRatePercent(0, 110)).toBe(0);
   });
 
   it("retorna 0 para taxas <= 0", () => {
@@ -74,10 +87,10 @@ describe("tabela regressiva de IR e IOF", () => {
 });
 
 describe("resolveAnnualGrossRatePercent e Fisher", () => {
-  it("calcula taxa anual bruta para POS_CDI, IPCA_MAIS e PREFIXADO", () => {
+  it("calcula taxa anual bruta para POS_CDI (B3/ANBIMA), IPCA_MAIS e PREFIXADO", () => {
     expect(
       resolveAnnualGrossRatePercent({ modalidade: "POS_CDI", taxa: 110 }, 10, 4.5)
-    ).toBeCloseTo(11, 8);
+    ).toBeCloseTo(cdiPercentToAnnualRatePercent(10, 110), 8);
     expect(
       resolveAnnualGrossRatePercent({ modalidade: "IPCA_MAIS", taxa: 6 }, 10, 5)
     ).toBeCloseTo(11.3, 8);
@@ -93,10 +106,10 @@ describe("resolveAnnualGrossRatePercent e Fisher", () => {
 });
 
 describe("equivalência exata CDB ↔ LCI/LCA", () => {
-  it("encontra o CDB que empata no centavo com LCI/LCA em 15 dias (com IOF) e 730 dias (sem IOF)", () => {
+  it("encontra o CDB que empata no centavo com LCI/LCA em aporte único (15, 180, 360 e 730 dias)", () => {
     for (const days of [15, 180, 360, 730]) {
       const cdi = 13.25;
-      const lciAnnual = cdi * 0.9;
+      const lciAnnual = cdiPercentToAnnualRatePercent(cdi, 90);
       const eq = calculateEquivalentCdbForExempt({
         exemptAnnualRatePercent: lciAnnual,
         cdiAnnualPercent: cdi,
@@ -109,7 +122,7 @@ describe("equivalência exata CDB ↔ LCI/LCA", () => {
         principal * Math.pow(1 + eq.annualRatePercent / 100, days / 365);
       const cdbNet = calculateTitleTaxes(cdbGross, principal, days, false).liquido;
 
-      expect(cdbNet).toBeCloseTo(lciGross, 4);
+      expect(Math.abs(cdbNet - lciGross)).toBeLessThan(0.01);
 
       // Inverso deve retornar exatamente 90% do CDI
       const inv = calculateEquivalentExemptForTaxed({
@@ -119,6 +132,95 @@ describe("equivalência exata CDB ↔ LCI/LCA", () => {
       });
       expect(inv.percentOfCdi).toBeCloseTo(90, 4);
     }
+  });
+
+  it("invariância < R$ 0,01: CDB equivalente com aportes mensais (0, 500 e 5000) empata no centavo com LCI/LCA", () => {
+    const eqRates: number[] = [];
+
+    for (const aporteMensal of [0, 500, 5000]) {
+      const base = simulateRendaFixa({
+        ...DEFAULT_RENDA_FIXA_INPUT,
+        aporteMensal,
+      });
+      const lci = base.titulos.find((t) => t.id === "titulo_2")!;
+      expect(lci.cdbEquivalentePctCdi).not.toBeNull();
+      const eqPct = lci.cdbEquivalentePctCdi!;
+      eqRates.push(eqPct);
+
+      // Recalcula o simulador colocando o CDB exatamente na taxa de equilíbrio (sem arredondar)
+      const check = simulateRendaFixa({
+        ...DEFAULT_RENDA_FIXA_INPUT,
+        aporteMensal,
+        titulos: [
+          {
+            ...DEFAULT_RENDA_FIXA_INPUT.titulos[0],
+            taxa: eqPct,
+          },
+          DEFAULT_RENDA_FIXA_INPUT.titulos[1],
+          DEFAULT_RENDA_FIXA_INPUT.titulos[2],
+        ],
+      });
+      const cdbCheck = check.titulos.find((t) => t.id === "titulo_1")!;
+      const lciCheck = check.titulos.find((t) => t.id === "titulo_2")!;
+
+      expect(
+        Math.abs(cdbCheck.saldoLiquidoNominal - lciCheck.saldoLiquidoNominal)
+      ).toBeLessThan(0.01);
+      expect(
+        Math.abs(cdbCheck.saldoLiquidoReal - lciCheck.saldoLiquidoReal)
+      ).toBeLessThan(0.01);
+    }
+
+    // Quanto maior o aporte mensal em relação ao inicial, maior a alíquota efetiva de IR -> maior o % CDI exigido
+    expect(eqRates[1]).toBeGreaterThan(eqRates[0]);
+    expect(eqRates[2]).toBeGreaterThan(eqRates[1]);
+  });
+
+  it("invariância < R$ 0,01: LCI/LCA equivalente empata no centavo com CDB tributado com aportes mensais", () => {
+    const base = simulateRendaFixa(DEFAULT_RENDA_FIXA_INPUT);
+    const cdb = base.titulos.find((t) => t.id === "titulo_1")!;
+    expect(cdb.lciEquivalentePctCdi).not.toBeNull();
+    const lciEqPct = cdb.lciEquivalentePctCdi!;
+
+    const check = simulateRendaFixa({
+      ...DEFAULT_RENDA_FIXA_INPUT,
+      titulos: [
+        DEFAULT_RENDA_FIXA_INPUT.titulos[0],
+        {
+          ...DEFAULT_RENDA_FIXA_INPUT.titulos[1],
+          taxa: lciEqPct,
+        },
+        DEFAULT_RENDA_FIXA_INPUT.titulos[2],
+      ],
+    });
+    const cdbCheck = check.titulos.find((t) => t.id === "titulo_1")!;
+    const lciCheck = check.titulos.find((t) => t.id === "titulo_2")!;
+
+    expect(
+      Math.abs(cdbCheck.saldoLiquidoNominal - lciCheck.saldoLiquidoNominal)
+    ).toBeLessThan(0.01);
+  });
+
+  it("invariância < R$ 0,01 em prazo curto com IOF (15 dias, aporte 0)", () => {
+    const shortInput = {
+      ...DEFAULT_RENDA_FIXA_INPUT,
+      aporteMensal: 0,
+      prazo: 15,
+      unidadePrazo: "DIAS" as const,
+    };
+    const base = simulateRendaFixa(shortInput);
+    const lci = base.titulos.find((t) => t.id === "titulo_2")!;
+    const check = simulateRendaFixa({
+      ...shortInput,
+      titulos: [
+        { ...shortInput.titulos[0], taxa: lci.cdbEquivalentePctCdi! },
+        shortInput.titulos[1],
+        shortInput.titulos[2],
+      ],
+    });
+    expect(
+      Math.abs(check.titulos[0].saldoLiquidoNominal - check.titulos[1].saldoLiquidoNominal)
+    ).toBeLessThan(0.01);
   });
 });
 

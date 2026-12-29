@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { CookiePrefsButton } from "./CookiePrefsButton";
 
 interface ToolFooterProps {
   note: string;
@@ -92,6 +93,9 @@ export function ToolFooter({ note }: ToolFooterProps) {
             >
               Contato
             </a>
+          </li>
+          <li>
+            <CookiePrefsButton />
           </li>
         </ul>
       </nav>

@@ -1,23 +1,35 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   DEFAULT_SIMULATION_INPUT,
   SimulationInput,
   simulateComparison,
 } from "@/lib/finance";
-import { trackEvent } from "@/lib/analytics";
+import {
+  AnalyticsFieldName,
+  AnalyticsOptionValue,
+  trackEvent,
+} from "@/lib/analytics";
+import { formatBRL } from "@/lib/formatters";
 import { ToolHeader } from "./shared/ToolHeader";
 import { ToolFooter } from "./shared/ToolFooter";
+import { MobileResultBar } from "./shared/MobileResultBar";
+import { ChartSkeleton } from "./shared/ChartSkeleton";
 import { SimulatorForm } from "./SimulatorForm";
 import { VerdictCard } from "./VerdictCard";
 import { KpiCards } from "./KpiCards";
-import { EvolutionChart } from "./EvolutionChart";
 import { MonthlyTable } from "./MonthlyTable";
 import { FaqSection } from "./FaqSection";
 import { AssumptionsNotice } from "./AssumptionsNotice";
 import { MethodologySection } from "./MethodologySection";
 import { GuideSection } from "./GuideSection";
+
+const EvolutionChart = dynamic(
+  () => import("./EvolutionChart").then((m) => m.EvolutionChart),
+  { ssr: false, loading: () => <ChartSkeleton /> }
+);
 
 // Campos de escolha (sem valor financeiro): podemos registrar a opção escolhida.
 const CATEGORICAL_FIELDS: ReadonlyArray<keyof SimulationInput> = [
@@ -26,9 +38,14 @@ const CATEGORICAL_FIELDS: ReadonlyArray<keyof SimulationInput> = [
   "comImpostoRenda",
 ];
 
-function categoricalValue(field: keyof SimulationInput, input: SimulationInput): string {
-  if (field === "comImpostoRenda") return input.comImpostoRenda ? "com_ir" : "isento";
-  return String(input[field]).toLowerCase();
+function categoricalValue(
+  field: keyof SimulationInput,
+  input: SimulationInput
+): AnalyticsOptionValue {
+  if (field === "comImpostoRenda") {
+    return input.comImpostoRenda ? "com_ir" : "isento";
+  }
+  return String(input[field]).toLowerCase() as AnalyticsOptionValue;
 }
 
 export function SimulatorClient() {
@@ -51,23 +68,33 @@ export function SimulatorClient() {
 
     if (!hasInteracted) {
       setHasInteracted(true);
-      trackEvent("simulation_start", { first_field: changed[0] });
+      trackEvent("simulation_start", {
+        tool_name: "amortizacao",
+        first_field: changed[0] as AnalyticsFieldName,
+      });
     }
 
     if (next === DEFAULT_SIMULATION_INPUT) {
-      trackEvent("simulation_field_change", { field_name: "reset_defaults" });
+      trackEvent("simulation_field_change", {
+        tool_name: "amortizacao",
+        field_name: "reset_defaults",
+      });
       return;
     }
 
     for (const field of changed) {
       if (CATEGORICAL_FIELDS.includes(field)) {
         trackEvent("simulation_field_change", {
-          field_name: field,
+          tool_name: "amortizacao",
+          field_name: field as AnalyticsFieldName,
           option_value: categoricalValue(field, next),
         });
       } else if (!trackedFieldsRef.current.has(field)) {
         trackedFieldsRef.current.add(field);
-        trackEvent("simulation_field_change", { field_name: field });
+        trackEvent("simulation_field_change", {
+          tool_name: "amortizacao",
+          field_name: field as AnalyticsFieldName,
+        });
       }
     }
   };
@@ -88,9 +115,15 @@ export function SimulatorClient() {
     if (!hasInteracted || !resultVisible || resultTrackedRef.current) return;
     resultTrackedRef.current = true;
     trackEvent("simulation_result_view", {
-      verdict: result.vencedor.toLowerCase(),
-      sistema: input.sistemaAmortizacao.toLowerCase(),
-      estrategia: input.estrategiaAmortizacao.toLowerCase(),
+      tool_name: "amortizacao",
+      verdict: result.vencedor.toLowerCase() as
+        | "amortizar"
+        | "investir"
+        | "empate",
+      sistema: input.sistemaAmortizacao.toLowerCase() as "sac" | "price",
+      estrategia: input.estrategiaAmortizacao.toLowerCase() as
+        | "reduzir_prazo"
+        | "reduzir_parcela",
       com_ir: input.comImpostoRenda,
     });
   }, [
@@ -110,7 +143,7 @@ export function SimulatorClient() {
         subtitle="Simulador financeiro completo para comparar amortização (SAC ou Price) contra Renda Fixa no Brasil"
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:py-8 lg:pb-8">
         <div
           id="simulador"
           className="grid scroll-mt-6 grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start"
@@ -123,7 +156,7 @@ export function SimulatorClient() {
           {/* Resultados à direita no desktop */}
           <div className="space-y-6 lg:col-span-8">
             <AssumptionsNotice />
-            <div ref={resultRef}>
+            <div ref={resultRef} className="scroll-mt-4">
               <VerdictCard
                 input={input}
                 result={result}
@@ -147,6 +180,25 @@ export function SimulatorClient() {
 
         <ToolFooter note="Simulação com conversão composta de taxas anuais para mensais. Não considera seguros (MIP/DFI), taxas administrativas ou TR/IPCA do contrato. No cenário Investir, os aportes extras continuam até o prazo original do financiamento." />
       </main>
+
+      <MobileResultBar
+        visible={!resultVisible}
+        badge={
+          result.vencedor === "EMPATE"
+            ? "Resultado atual"
+            : result.vencedor === "INVESTIR"
+            ? "Investir vence"
+            : "Amortizar vence"
+        }
+        headline={
+          result.vencedor === "EMPATE"
+            ? "Empate técnico"
+            : `+${formatBRL(result.diferencaReais)} líquidos`
+        }
+        onScrollToResult={() =>
+          resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+        }
+      />
     </div>
   );
 }

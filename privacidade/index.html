@@ -5,14 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F172A" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"></script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    try {
+      if (localStorage.getItem('rendaexata_cookie_consent') === 'accepted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
+    } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-C3QP3M9JXK');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"></script>
+  <script src="../assets/cookies.js" defer></script>
 
   <title>Política de Privacidade | RendaExata</title>
   <meta
@@ -122,6 +135,9 @@
             Para melhorar as calculadoras, também registramos <strong>eventos anônimos de interação</strong>, como “simulação iniciada”, nome do campo alterado (por exemplo, “prazo restante”), opção escolhida (SAC ou Price, reduzir prazo ou parcela), visualização do resultado e cliques em “Copiar resumo” ou “Baixar simulação”. <strong>Os valores financeiros que você digita (saldo devedor, taxas, aportes e resultados em reais) nunca são enviados</strong> ao Google Analytics nem a qualquer outro serviço.
           </p>
           <p class="mt-2">
+            Adotamos o <strong>Google Consent Mode v2</strong>: cookies de análise (Google Analytics 4) começam <strong>desativados por padrão</strong> e só são habilitados se você clicar em <em>“Aceitar medição”</em> no aviso exibido na primeira visita. Você pode alterar ou revogar sua escolha a qualquer momento pelo botão <strong>“Preferências de cookies”</strong> no rodapé de qualquer página.
+          </p>
+          <p class="mt-2">
             Esses dados estatísticos são utilizados exclusivamente para melhorar o desempenho, a precisão e a usabilidade das nossas ferramentas.
           </p>
         </section>
@@ -205,6 +221,7 @@
           <a href="../privacidade/" class="font-semibold text-slate-900">Política de Privacidade</a>
           <a href="../termos/" class="transition-colors hover:text-slate-900">Termos de Uso</a>
           <a href="../contato/" class="transition-colors hover:text-slate-900">Contato</a>
+          <button type="button" data-cookie-prefs class="underline underline-offset-2 transition-colors hover:text-slate-900">Preferências de cookies</button>
         </nav>
       </div>
 

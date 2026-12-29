@@ -5,14 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F172A" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"></script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    try {
+      if (localStorage.getItem('rendaexata_cookie_consent') === 'accepted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
+    } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-C3QP3M9JXK');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"></script>
+  <script src="../assets/cookies.js" defer></script>
 
   <title>Sobre o Renda Exata — Transparência e Metodologia</title>
   <meta
@@ -187,6 +200,34 @@
           </p>
         </section>
 
+        <section>
+          <h2 class="text-lg font-bold text-slate-900">4. Responsável técnico e processo de validação</h2>
+          <p class="mt-2">
+            O Renda Exata é desenvolvido e mantido de forma independente por <strong>Marcone Cruz</strong>, Engenheiro Eletricista e desenvolvedor (<a href="https://marconecruz.tech/" target="_blank" rel="noopener noreferrer" class="font-medium text-emerald-700 underline hover:text-emerald-800">marconecruz.tech</a>). A formação em engenharia fundamenta a modelagem matemática, as conversões de taxas e a suíte de testes automatizados (código aberto em <a href="https://github.com/cruzmarcone/rendaexata" target="_blank" rel="noopener noreferrer" class="font-medium text-emerald-700 underline hover:text-emerald-800">github.com/cruzmarcone/rendaexata</a>) — <strong>sem</strong> configurar certificação financeira (CNPI/CFP) nem consultoria personalizada.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-bold text-slate-900">5. Referências normativas e técnicas</h2>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li><strong>IR regressivo de Renda Fixa:</strong> Lei nº 11.033/2004 (22,5% a 15% conforme dias corridos).</li>
+            <li><strong>IOF regressivo (1º ao 29º dia):</strong> Decreto nº 6.306/2007.</li>
+            <li><strong>Capitalização diária do CDI:</strong> convenção B3/ANBIMA de 252 dias úteis/ano aplicada à taxa diária.</li>
+            <li><strong>Rentabilidade real:</strong> equação de Fisher <code class="font-mono text-xs">(1 + r_líquida) / (1 + IPCA) − 1</code>.</li>
+            <li><strong>Valuation de Ações e FIIs:</strong> Método Décio Bazin (dividendo anual / DY mínimo) e fórmula de Benjamin Graham (<code class="font-mono text-xs">√(22,5 × LPA × VPA)</code>).</li>
+            <li><strong>Limitação de calendário:</strong> prazos em meses usam ano médio de 365 dias corridos (30,42 dias/mês) e estimativa 252/365 para dias úteis, sem feriados bancários.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-bold text-slate-900">6. Histórico de revisões matemáticas</h2>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li><strong>28/12/2026:</strong> equivalência <code>CDB ↔ LCI/LCA</code> corrigida para resolver por bissecção considerando todos os aportes mensais e seus respectivos prazos de IR/IOF (invariância testada abaixo de R$ 0,01); capitalização diária de <code>% do CDI</code> ajustada para a convenção B3/ANBIMA (252 d.u.); orientação de financiamento atualizada para taxa efetiva de juros vs. CET integral.</li>
+            <li><strong>28/12/2026:</strong> lançamento das Ferramentas 2 (Comparador Real de Renda Fixa) e 3 (Preço Teto e Bola de Neve) com 43+ testes automatizados no Vitest.</li>
+            <li><strong>28/12/2026:</strong> IR regressivo do simulador de amortização ajustado para dias corridos reais (<code>monthsToCalendarDays</code>).</li>
+          </ul>
+        </section>
+
         <section class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
           <h2 class="text-base font-bold text-slate-900">Revisão e contato editorial</h2>
           <p class="mt-1.5 text-sm text-slate-600">
@@ -221,6 +262,7 @@
           <a href="../privacidade/" class="transition-colors hover:text-slate-900">Política de Privacidade</a>
           <a href="../termos/" class="transition-colors hover:text-slate-900">Termos de Uso</a>
           <a href="../contato/" class="transition-colors hover:text-slate-900">Contato</a>
+          <button type="button" data-cookie-prefs class="underline underline-offset-2 transition-colors hover:text-slate-900">Preferências de cookies</button>
         </nav>
       </div>
 

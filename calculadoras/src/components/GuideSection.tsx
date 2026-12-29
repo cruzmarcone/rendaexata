@@ -34,12 +34,12 @@ const GUIDES = [
   },
   {
     id: "cet",
-    title: "Como comparar o CET com a rentabilidade líquida?",
+    title: "Taxa de juros efetiva vs. CET: qual informar no simulador?",
     paragraphs: [
-      "O CET (Custo Efetivo Total) junta juros, seguros e tarifas em uma única taxa anual. Ele é a melhor medida do custo real da dívida e deve ser comparado com a rentabilidade do investimento já descontado o IR, as duas ao ano.",
-      "Se o contrato é corrigido pela TR ou pelo IPCA, inclua a projeção do índice na taxa: (1 + taxa) × (1 + índice) − 1. Informe esse valor no campo de juros para uma simulação mais conservadora.",
+      "O CET (Custo Efetivo Total) reúne juros, seguros (MIP e DFI), tarifas administrativas e despesas iniciais em uma única taxa anual. Ele é excelente para comparar propostas na hora de contratar o crédito.",
+      "Na amortização antecipada, porém, nem todo custo incluído no CET é evitável: tarifas já pagas, tarifa fixa mensal e seguro DFI não caem com o saldo devedor. Para evitar superestimar a economia, informe a taxa efetiva de juros do contrato (e, se houver TR/IPCA, some a projeção do índice).",
     ],
-    cta: "Simular com o meu CET",
+    cta: "Simular com a taxa efetiva",
   },
 ];
 
@@ -78,7 +78,12 @@ export function GuideSection() {
             </div>
             <a
               href="#simulador"
-              onClick={() => trackEvent("guide_cta_click", { guide_topic: guide.id })}
+              onClick={() =>
+                trackEvent("guide_cta_click", {
+                  tool_name: "amortizacao",
+                  guide_topic: guide.id as "cdb" | "sac-price" | "prazo-parcela" | "cet",
+                })
+              }
               className="mt-4 inline-flex items-center gap-1.5 self-start rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
             >
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

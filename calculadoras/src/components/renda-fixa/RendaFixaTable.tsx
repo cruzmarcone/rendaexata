@@ -19,8 +19,10 @@ export function RendaFixaTable({ result }: RendaFixaTableProps) {
           Tabela Comparativa Completa
         </h3>
         <p className="mt-0.5 text-xs text-slate-500">
-          Valores em reais já considerando IR regressivo, IOF (prazos menores
-          que 30 dias) e correção pelo IPCA
+          Valores estimados descontando IR regressivo, IOF (prazos menores que
+          30 dias) e inflação (IPCA). Convenção: 365 dias corridos / 252 dias
+          úteis (mês médio de 30,42 dias, sem feriados) e capitalização diária
+          do % do CDI (B3/ANBIMA).
         </p>
       </div>
 

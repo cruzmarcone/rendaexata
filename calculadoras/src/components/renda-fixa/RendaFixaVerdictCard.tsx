@@ -98,7 +98,9 @@ export function RendaFixaVerdictCard({
             aria-hidden="true"
           />
           <span>
-            <strong className="text-slate-800">Taxa equivalente:</strong>{" "}
+            <strong className="text-slate-800">
+              Taxa equivalente{input.aporteMensal > 0 ? " (com aportes)" : ""}:
+            </strong>{" "}
             {destaqueEquivalencia.tipo === "CDB_PARA_EMPATE_ISENTO" ? (
               <>
                 Para empatar com{" "}
@@ -108,7 +110,8 @@ export function RendaFixaVerdictCard({
                 <strong className="text-emerald-700">
                   {formatPercent(destaqueEquivalencia.equivalentePctCdi)} do CDI
                 </strong>{" "}
-                ({formatPercent(destaqueEquivalencia.equivalenteAnualPct)} a.a.).
+                ({formatPercent(destaqueEquivalencia.equivalenteAnualPct)} a.a.
+                {input.aporteMensal > 0 ? ", considerando cada aporte" : ""}).
               </>
             ) : (
               <>
@@ -119,7 +122,8 @@ export function RendaFixaVerdictCard({
                 <strong className="text-emerald-700">
                   {formatPercent(destaqueEquivalencia.equivalentePctCdi)} do CDI
                 </strong>{" "}
-                ({formatPercent(destaqueEquivalencia.equivalenteAnualPct)} a.a.).
+                ({formatPercent(destaqueEquivalencia.equivalenteAnualPct)} a.a.
+                {input.aporteMensal > 0 ? ", considerando cada aporte" : ""}).
               </>
             )}
           </span>

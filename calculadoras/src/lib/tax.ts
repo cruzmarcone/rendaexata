@@ -37,6 +37,50 @@ export function annualToCalendarDailyRate(annualRatePercent: number): number {
 }
 
 /**
+ * Converte um percentual do CDI (% do CDI) para taxa anual efetiva (% a.a.)
+ * segundo a convenção brasileira de capitalização diária B3/ANBIMA (252 dias úteis/ano).
+ * r_anual = (1 + ((1 + CDI)^(1/252) - 1) * (pct / 100))^252 - 1
+ */
+export function cdiPercentToAnnualRatePercent(
+  cdiAnnualPercent: number,
+  percentOfCdi: number
+): number {
+  if (
+    !Number.isFinite(cdiAnnualPercent) ||
+    !Number.isFinite(percentOfCdi) ||
+    cdiAnnualPercent <= 0 ||
+    percentOfCdi <= 0
+  ) {
+    return 0;
+  }
+  const cdiDaily = annualToBusinessDailyRate(cdiAnnualPercent);
+  const titleDaily = cdiDaily * (percentOfCdi / 100);
+  return (Math.pow(1 + titleDaily, 252) - 1) * 100;
+}
+
+/**
+ * Inverso exato da convenção B3/ANBIMA (252 dias úteis/ano):
+ * converte uma taxa anual efetiva (% a.a.) no percentual equivalente do CDI.
+ */
+export function annualRatePercentToCdiPercent(
+  annualRatePercent: number,
+  cdiAnnualPercent: number
+): number {
+  if (
+    !Number.isFinite(annualRatePercent) ||
+    !Number.isFinite(cdiAnnualPercent) ||
+    annualRatePercent <= 0 ||
+    cdiAnnualPercent <= 0
+  ) {
+    return 0;
+  }
+  const cdiDaily = annualToBusinessDailyRate(cdiAnnualPercent);
+  if (cdiDaily <= 0) return 0;
+  const titleDaily = annualToBusinessDailyRate(annualRatePercent);
+  return (titleDaily / cdiDaily) * 100;
+}
+
+/**
  * Converte meses de aplicação em dias corridos (ano de 365 dias).
  * Ex.: 6 meses ≈ 183 dias, 12 meses = 365 dias, 24 meses = 730 dias.
  */

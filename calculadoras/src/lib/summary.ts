@@ -87,7 +87,7 @@ export function buildSimulationSummary(
     "• Os dois cenários usam o mesmo desembolso mensal; o que sobra é reinvestido na mesma Renda Fixa.",
     `• Não considera: ${SIMULATION_LIMITATIONS.join("; ")}.`,
     "",
-    "Resultado educativo, não é recomendação financeira. Confira no contrato o CET, seguros, tarifas e indexadores antes de decidir.",
+    "Resultado educativo, não é recomendação financeira. Use a taxa efetiva de juros do contrato (evite o CET integral) e avalie seguros, tarifas e indexadores antes de decidir.",
     `Refaça a simulação: ${SIMULATOR_URL}`
   );
 

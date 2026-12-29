@@ -5,12 +5,12 @@ const FAQ_ITEMS = [
     question:
       "Como saber se vale mais a pena amortizar o financiamento ou investir em Renda Fixa?",
     answer:
-      "Compare o Custo Efetivo Total (CET) do financiamento com a rentabilidade líquida do investimento após o Imposto de Renda, ambos ao ano. Em CDB ou Tesouro Direto, o IR segue a tabela regressiva de 22,5% (até 180 dias) a 15% (acima de 720 dias) sobre o rendimento. Se o rendimento líquido superar o custo da dívida, investir tende a construir mais patrimônio; caso contrário, amortizar é a escolha mais rentável e livre de risco.",
+      "Compare a taxa efetiva de juros do financiamento (somada ao indexador, se houver) com a rentabilidade líquida do investimento após o Imposto de Renda, ambos ao ano. Em CDB ou Tesouro Direto, o IR segue a tabela regressiva de 22,5% (até 180 dias) a 15% (acima de 720 dias) sobre o rendimento. Se o rendimento líquido superar o custo evitável da dívida, investir tende a construir mais patrimônio; caso contrário, amortizar é a escolha mais rentável e livre de risco.",
   },
   {
     question: "A simulação considera seguros, tarifas e correção pela TR ou IPCA?",
     answer:
-      "Não. O cálculo usa a taxa de juros informada, sem seguros obrigatórios (MIP e DFI), tarifas administrativas ou correção do saldo por TR ou IPCA. Para aproximar o custo real, informe a taxa do CET do seu contrato e, se houver indexador, some a projeção do índice à taxa.",
+      "Não. O cálculo usa a taxa de juros informada, sem seguros obrigatórios (MIP e DFI), tarifas administrativas ou correção do saldo por TR ou IPCA. Evite usar o CET integral no campo de juros, pois tarifas já pagas e seguro DFI não caem com o saldo devedor — informe a taxa efetiva de juros do contrato e, se houver indexador, componha a projeção do índice à taxa.",
   },
   {
     question: "O que significa o “ponto de virada” no resultado?",

@@ -5,14 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F172A" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"></script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    try {
+      if (localStorage.getItem('rendaexata_cookie_consent') === 'accepted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
+    } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-C3QP3M9JXK');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3QP3M9JXK"></script>
+  <script src="./assets/cookies.js" defer></script>
 
   <!-- =================================================================
        SEO TÉCNICO PRINCIPAL
@@ -22,7 +35,7 @@
   <title>Renda Exata — Calculadoras Financeiras Gratuitas e Sem Cadastro</title>
   <meta
     name="description"
-    content="Tome decisões financeiras com matemática real, sem planilhas complexas e sem cadastro. Simule amortização de financiamento vs. investimento, renda fixa líquida e preço teto de ações e FIIs."
+    content="Descubra se vale a pena amortizar seu financiamento, compare renda fixa pós-IR e inflação e calcule o preço teto de ações e FIIs — grátis e sem cadastro."
   />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rendaexata.com.br/" />
@@ -193,17 +206,12 @@
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
         <!-- Coluna Principal: Copy & CTA -->
         <div class="lg:col-span-7">
-          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-            Calculadoras financeiras para decisões reais no Brasil
-          </div>
-
           <h1 class="text-balance text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem]">
-            Decida com <span class="text-emerald-600">matemática real</span>. Sem planilhas e sem cadastro.
+            Tome melhores decisões com o <span class="text-emerald-600">seu dinheiro</span>.
           </h1>
 
           <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Compare financiamentos, renda fixa líquida e dividendos em segundos. Ferramentas rápidas, limpas e gratuitas — feitas para responder perguntas financeiras práticas direto no navegador.
+            Descubra se vale a pena amortizar seu financiamento, compare investimentos de renda fixa pós-IR e inflação e calcule o preço teto de ações e FIIs — grátis e sem cadastro.
           </p>
 
           <!-- Botão CTA principal apontando para a Ferramenta 1 -->
@@ -315,7 +323,7 @@
                   </span>
                 </div>
                 <p class="tabular-nums mt-1.5 text-xl font-extrabold text-slate-900">
-                  CET efetivo vs. ganho líquido
+                  Taxa efetiva vs. ganho líquido
                 </p>
                 <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-emerald-100">
                   <div class="h-full w-[78%] rounded-full bg-emerald-500"></div>
@@ -362,7 +370,7 @@
             Um hub enxuto para as decisões financeiras que mais pesam no bolso
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Três calculadoras gratuitas e independentes para resolver com precisão matemática as principais decisões de dívida, renda fixa e dividendos.
+            Três calculadoras gratuitas e independentes para comparar dívida, renda fixa e dividendos com fórmulas abertas e processamento local.
           </p>
         </div>
 
@@ -397,7 +405,7 @@
             </h3>
 
             <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Compare matematicamente se vale mais a pena usar seu dinheiro extra para abater a dívida ou aplicá-lo em Renda Fixa com desconto real de impostos.
+              Compare se vale mais a pena usar seu dinheiro extra para abater a dívida ou aplicá-lo em Renda Fixa considerando IR regressivo ou isenção.
             </p>
 
             <!-- Benefícios -->
@@ -465,7 +473,7 @@
                 <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
-                <span>Equivalência líquida exata entre <strong>CDB e LCI/LCA</strong></span>
+                <span>Equivalência líquida entre <strong>CDB e LCI/LCA</strong> (com aportes)</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -686,9 +694,9 @@
 
           <div class="mt-6 grid gap-4 sm:grid-cols-2">
             <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
-              <h3 class="text-sm font-bold text-slate-900">Financiamento: SAC, Price e CET</h3>
+              <h3 class="text-sm font-bold text-slate-900">Financiamento: SAC, Price e taxa efetiva</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
-                A taxa efetiva real do seu contrato inclui juros, seguros e tarifas (<strong>CET</strong>). Na amortização extraordinária, reduzir o <strong>prazo</strong> normalmente gera maior economia total de juros do que reduzir o valor da parcela.
+                Use a <strong>taxa efetiva de juros</strong> do contrato na simulação — o <strong>CET</strong> inclui tarifas já pagas e seguro DFI que não caem com a amortização. Em geral, reduzir o <strong>prazo</strong> economiza mais juros do que reduzir a parcela.
               </p>
             </div>
             <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
@@ -749,6 +757,7 @@
               <li><a href="./privacidade/" class="transition-colors hover:text-slate-900">Política de Privacidade</a></li>
               <li><a href="./termos/" class="transition-colors hover:text-slate-900">Termos de Uso</a></li>
               <li><a href="./contato/" class="transition-colors hover:text-slate-900">Contato</a></li>
+              <li><button type="button" data-cookie-prefs class="underline underline-offset-2 transition-colors hover:text-slate-900">Preferências de cookies</button></li>
             </ul>
           </nav>
         </div>

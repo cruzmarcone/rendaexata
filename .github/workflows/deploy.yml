@@ -29,7 +29,7 @@ jobs:
 
       - name: Instalar dependências das calculadoras
         working-directory: calculadoras
-        run: npm install
+        run: npm ci
 
       - name: Compilar Tailwind CSS estático das páginas do hub
         run: ./calculadoras/node_modules/.bin/tailwindcss -c tailwind.static.config.js -i styles/static.css -o assets/styles.css --minify

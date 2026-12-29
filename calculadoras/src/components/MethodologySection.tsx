@@ -206,9 +206,13 @@ export function MethodologySection() {
             ))}
           </ul>
           <p>
-            Por isso o resultado é educativo. Para aproximar o custo real,
-            use a taxa do <strong className="text-slate-800">CET</strong> no
-            campo de juros e uma rentabilidade conservadora para o investimento.
+            Por isso o resultado é educativo. Prefira informar a{" "}
+            <strong className="text-slate-800">
+              taxa efetiva de juros do contrato
+            </strong>{" "}
+            (e não o CET integral): tarifas já pagas, tarifa mensal fixa e
+            seguro DFI não reduzem proporcionalmente com o saldo devedor, então
+            aplicar o CET cheio pode superestimar a economia ao amortizar.
           </p>
         </Step>
       </div>

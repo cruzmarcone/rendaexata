@@ -1,18 +1,22 @@
 import {
+  annualRatePercentToCdiPercent,
   annualToBusinessDailyRate,
   annualToCalendarDailyRate,
   annualToMonthlyRate,
   calendarDaysToBusinessDays,
+  cdiPercentToAnnualRatePercent,
   getIOFRate,
   getRegressiveIRRate,
   monthsToCalendarDays,
 } from "./tax";
 
 export {
+  annualRatePercentToCdiPercent,
   annualToBusinessDailyRate,
   annualToCalendarDailyRate,
   annualToMonthlyRate,
   calendarDaysToBusinessDays,
+  cdiPercentToAnnualRatePercent,
   getIOFRate,
   getRegressiveIRRate,
   monthsToCalendarDays,
@@ -185,7 +189,7 @@ export function resolveAnnualGrossRatePercent(
   const taxa = Math.max(0, Number.isFinite(titulo.taxa) ? titulo.taxa : 0);
 
   if (titulo.modalidade === "POS_CDI") {
-    return cdi * (taxa / 100);
+    return cdiPercentToAnnualRatePercent(cdi, taxa);
   }
   if (titulo.modalidade === "IPCA_MAIS") {
     return ((1 + ipca / 100) * (1 + taxa / 100) - 1) * 100;
@@ -274,15 +278,17 @@ export function calculateEquivalentCdbForExempt(params: {
   // 1 - tauEf = 0 nunca ocorre pois max(tauIOF)=0.96 e max(tauIR)=0.225 -> min(1-tauEf)=0.031
   const fatorCdb = 1 + (fatorIsento - 1) / (1 - tauEf);
   const annualRatePercent = (Math.pow(fatorCdb, 365 / d) - 1) * 100;
-  const cdi = Math.max(0, params.cdiAnnualPercent);
-  const percentOfCdi = cdi > 0 ? (annualRatePercent / cdi) * 100 : 0;
+  const percentOfCdi = annualRatePercentToCdiPercent(
+    annualRatePercent,
+    params.cdiAnnualPercent
+  );
 
   return { annualRatePercent, percentOfCdi };
 }
 
 /**
  * Calcula quanto uma LCI/LCA isenta precisa render (% a.a. e % do CDI)
- * para empatar com um título tributado (CDB/Tesouro) no prazo informado.
+ * para empatar com um título tributado (CDB/Tesouro) no prazo informado (aporte único).
  */
 export function calculateEquivalentExemptForTaxed(params: {
   taxedAnnualRatePercent: number;
@@ -302,8 +308,10 @@ export function calculateEquivalentExemptForTaxed(params: {
   const fatorBruto = Math.pow(1 + rTrib, d / 365);
   const fatorLiquido = 1 + (fatorBruto - 1) * (1 - tauEf);
   const annualRatePercent = (Math.pow(fatorLiquido, 365 / d) - 1) * 100;
-  const cdi = Math.max(0, params.cdiAnnualPercent);
-  const percentOfCdi = cdi > 0 ? (annualRatePercent / cdi) * 100 : 0;
+  const percentOfCdi = annualRatePercentToCdiPercent(
+    annualRatePercent,
+    params.cdiAnnualPercent
+  );
 
   return { annualRatePercent, percentOfCdi };
 }
@@ -455,6 +463,118 @@ function solveEffectiveAnnualRatePercent(
 }
 
 /**
+ * Busca por bissecção a taxa anual bruta (% a.a. e % do CDI) que um título
+ * tributado (CDB) precisa render para empatar no centavo com `targetNetNominal`,
+ * considerando todas as tranches de aporte e seus respectivos prazos de IR/IOF.
+ */
+export function solveEquivalentTaxedRateForTranches(params: {
+  tranches: DepositTranche[];
+  days: number;
+  targetNetNominal: number;
+  cdiAnnualPercent: number;
+  ipcaAnnualPercent: number;
+}): EquivalentRateResult {
+  const totalPrincipal = params.tranches.reduce(
+    (sum, t) => (t.dia <= params.days ? sum + t.valor : sum),
+    0
+  );
+  if (
+    params.tranches.length === 0 ||
+    params.days <= 0 ||
+    params.targetNetNominal <= totalPrincipal + 1e-9
+  ) {
+    return { annualRatePercent: 0, percentOfCdi: 0 };
+  }
+
+  const netForRate = (annualRatePercent: number) =>
+    evaluateTitleAtDay({
+      tranches: params.tranches,
+      currentDay: params.days,
+      taxaAnualBrutaPercent: annualRatePercent,
+      isentoIR: false,
+      ipcaAnualPercent: params.ipcaAnnualPercent,
+    }).saldoLiquidoNominal;
+
+  let low = 0;
+  let high = 50;
+  while (netForRate(high) < params.targetNetNominal && high < 100000) {
+    high *= 2;
+  }
+
+  for (let iter = 0; iter < 70; iter++) {
+    const mid = (low + high) / 2;
+    if (netForRate(mid) < params.targetNetNominal) {
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+
+  const annualRatePercent = (low + high) / 2;
+  const percentOfCdi = annualRatePercentToCdiPercent(
+    annualRatePercent,
+    params.cdiAnnualPercent
+  );
+  return { annualRatePercent, percentOfCdi };
+}
+
+/**
+ * Busca por bissecção a taxa anual bruta (% a.a. e % do CDI) que um título
+ * isento (LCI/LCA) precisa render para empatar no centavo com `targetNetNominal`,
+ * considerando todas as tranches de aporte.
+ */
+export function solveEquivalentExemptRateForTranches(params: {
+  tranches: DepositTranche[];
+  days: number;
+  targetNetNominal: number;
+  cdiAnnualPercent: number;
+  ipcaAnnualPercent: number;
+}): EquivalentRateResult {
+  const totalPrincipal = params.tranches.reduce(
+    (sum, t) => (t.dia <= params.days ? sum + t.valor : sum),
+    0
+  );
+  if (
+    params.tranches.length === 0 ||
+    params.days <= 0 ||
+    params.targetNetNominal <= totalPrincipal + 1e-9
+  ) {
+    return { annualRatePercent: 0, percentOfCdi: 0 };
+  }
+
+  const netForRate = (annualRatePercent: number) =>
+    evaluateTitleAtDay({
+      tranches: params.tranches,
+      currentDay: params.days,
+      taxaAnualBrutaPercent: annualRatePercent,
+      isentoIR: true,
+      ipcaAnualPercent: params.ipcaAnnualPercent,
+    }).saldoLiquidoNominal;
+
+  let low = 0;
+  let high = 50;
+  while (netForRate(high) < params.targetNetNominal && high < 100000) {
+    high *= 2;
+  }
+
+  for (let iter = 0; iter < 70; iter++) {
+    const mid = (low + high) / 2;
+    if (netForRate(mid) < params.targetNetNominal) {
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+
+  const annualRatePercent = (low + high) / 2;
+  const percentOfCdi = annualRatePercentToCdiPercent(
+    annualRatePercent,
+    params.cdiAnnualPercent
+  );
+  return { annualRatePercent, percentOfCdi };
+}
+
+/**
  * Executa a simulação comparativa completa para até 3 títulos de Renda Fixa.
  */
 export function simulateRendaFixa(
@@ -530,18 +650,22 @@ export function simulateRendaFixa(
     let lciEquivalenteAnualPct: number | null = null;
 
     if (t.isentoIR) {
-      const eq = calculateEquivalentCdbForExempt({
-        exemptAnnualRatePercent: taxaAnualBruta,
-        cdiAnnualPercent: cdiAnual,
+      const eq = solveEquivalentTaxedRateForTranches({
+        tranches,
         days: diasCorridos,
+        targetNetNominal: end.saldoLiquidoNominal,
+        cdiAnnualPercent: cdiAnual,
+        ipcaAnnualPercent: ipcaAnual,
       });
       cdbEquivalentePctCdi = eq.percentOfCdi;
       cdbEquivalenteAnualPct = eq.annualRatePercent;
     } else {
-      const eq = calculateEquivalentExemptForTaxed({
-        taxedAnnualRatePercent: taxaAnualBruta,
-        cdiAnnualPercent: cdiAnual,
+      const eq = solveEquivalentExemptRateForTranches({
+        tranches,
         days: diasCorridos,
+        targetNetNominal: end.saldoLiquidoNominal,
+        cdiAnnualPercent: cdiAnual,
+        ipcaAnnualPercent: ipcaAnual,
       });
       lciEquivalentePctCdi = eq.percentOfCdi;
       lciEquivalenteAnualPct = eq.annualRatePercent;

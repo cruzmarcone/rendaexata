@@ -6,10 +6,10 @@ import { trackEvent } from "@/lib/analytics";
 import { RENDA_FIXA_LIMITATIONS } from "@/lib/renda-fixa-summary";
 
 const INCLUDED = [
-  "Conversão composta de taxas anuais para mensais, dias úteis (252) e dias corridos (365)",
-  "Tabela regressiva oficial do IR (22,5% a 15%) aplicada por tranche de aporte",
-  "Tabela regressiva oficial do IOF (Decreto nº 6.306/2007) para resgates abaixo de 30 dias",
-  "Desconto exato do IPCA (equação de Fisher) e taxa equivalente CDB ↔ LCI/LCA",
+  "Conversão composta de taxas (mês, 252 d.u. B3/ANBIMA para % do CDI e 365 d.c., sem feriados)",
+  "Tabela regressiva do IR (22,5% a 15%) aplicada por tranche de aporte",
+  "Tabela regressiva do IOF (Decreto nº 6.306/2007) para resgates abaixo de 30 dias",
+  "Desconto da inflação (IPCA / equação de Fisher) e equivalência CDB ↔ LCI/LCA por bissecção com aportes",
 ];
 
 export function RendaFixaAssumptionsNotice() {

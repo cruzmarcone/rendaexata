@@ -5,6 +5,7 @@ import {
   annualToMonthlyRate,
   calculateEquivalentCdbForExempt,
   calculateRealRatePercent,
+  cdiPercentToAnnualRatePercent,
   getIOFRate,
   getRegressiveIRRate,
 } from "@/lib/renda-fixa";
@@ -19,7 +20,7 @@ const EX_DIARIA_CORRIDA = annualToCalendarDailyRate(EX_CDI);
 
 const EX_EQ_90 = [90, 270, 540, 730].map((days) => {
   const eq = calculateEquivalentCdbForExempt({
-    exemptAnnualRatePercent: EX_CDI * 0.9,
+    exemptAnnualRatePercent: cdiPercentToAnnualRatePercent(EX_CDI, 90),
     cdiAnnualPercent: EX_CDI,
     days,
   });
@@ -33,7 +34,7 @@ const EX_EQ_90 = [90, 270, 540, 730].map((days) => {
 });
 
 const EX_REAL_110_CDB = calculateRealRatePercent(
-  EX_CDI * 1.1 * (1 - 0.15),
+  cdiPercentToAnnualRatePercent(EX_CDI, 110) * (1 - 0.15),
   EX_IPCA
 );
 
@@ -105,9 +106,9 @@ export function RendaFixaMethodology() {
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <Step n={1} title="Conversão exata de taxas (mês, dia útil e dia corrido)">
-          <Formula>r_mês = (1 + r_ano)^(1/12) − 1</Formula>
-          <Formula>r_du = (1 + r_ano)^(1/252) − 1 · r_dc = (1 + r_ano)^(1/365) − 1</Formula>
+        <Step n={1} title="Conversão de taxas e capitalização B3/ANBIMA do CDI">
+          <Formula>r_mês = (1 + r_ano)^(1/12) − 1 · r_du = (1 + r_ano)^(1/252) − 1</Formula>
+          <Formula>r_%CDI = (1 + r_du_CDI × %/100)^252 − 1</Formula>
           <p className="tabular-nums">
             Para um CDI de {formatPercent(EX_CDI)} a.a., a taxa equivalente é{" "}
             <strong className="text-slate-800">
@@ -121,7 +122,9 @@ export function RendaFixaMethodology() {
             <strong className="text-slate-800">
               {formatPercent(EX_DIARIA_CORRIDA * 100, 5)} por dia corrido
             </strong>{" "}
-            (365 d.c./ano).
+            (365 d.c./ano). O percentual do CDI incide sobre a taxa diária útil
+            (convenção B3/ANBIMA). Em prazos em meses usamos ano médio de 365
+            dias (30,42 dias/mês, sem calendário de feriados).
           </p>
         </Step>
 
@@ -138,11 +141,13 @@ export function RendaFixaMethodology() {
           </p>
         </Step>
 
-        <Step n={3} title="Taxa equivalente: CDB vs. LCI/LCA isenta">
-          <Formula>fator_CDB = 1 + (fator_isento − 1) / (1 − τ_efetiva)</Formula>
+        <Step n={3} title="Taxa equivalente: CDB vs. LCI/LCA (com aportes)">
+          <Formula>Saldo_CDB líquido(r*) = Saldo_LCI/LCA líquido</Formula>
           <p className="tabular-nums">
-            A equivalência exata varia conforme o prazo. Para empatar com uma{" "}
-            <strong>LCI/LCA de 90% do CDI</strong> (CDI em{" "}
+            Quando há aportes mensais, resolvemos a taxa de equilíbrio{" "}
+            <strong>r*</strong> por bissecção usando o mesmo motor de tranches
+            (cada depósito com seu prazo próprio de IR e IOF). Para aporte único
+            de uma <strong>LCI/LCA de 90% do CDI</strong> (CDI em{" "}
             {formatPercent(EX_CDI)} a.a.):
           </p>
           <div className="overflow-x-auto">

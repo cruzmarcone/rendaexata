@@ -86,7 +86,7 @@ export default function PrecoTetoPage() {
         subtitle="Avalie ações e FIIs com Bazin, Graham, Margem de Segurança e projete o Magic Number mês a mês"
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:py-8 lg:pb-8">
         <PrecoTetoClient />
         <PrecoTetoMethodology />
         <PrecoTetoGuide />

@@ -28,8 +28,8 @@ export function AssumptionsNotice() {
             <strong className="font-semibold text-slate-900">
               Resultado educativo, não recomendação financeira.
             </strong>{" "}
-            Confira no contrato o <strong>CET</strong>, seguros, tarifas e
-            indexadores antes de decidir.
+            Informe a <strong>taxa efetiva de juros</strong> do contrato e
+            avalie à parte seguros, tarifas e indexadores antes de decidir.
           </p>
 
           <details
@@ -74,9 +74,11 @@ export function AssumptionsNotice() {
             </div>
 
             <p className="mt-3 text-xs leading-relaxed text-slate-600">
-              Dica: para uma comparação mais conservadora, informe a taxa do{" "}
-              <strong>CET</strong> do seu contrato no campo de juros — ela já
-              embute seguros e tarifas.{" "}
+              Atenção ao <strong>CET</strong>: ele inclui tarifas iniciais já
+              pagas, tarifa mensal fixa e seguro DFI, que não caem
+              proporcionalmente ao amortizar. Prefira informar a{" "}
+              <strong>taxa efetiva de juros</strong> do contrato (apenas juros e
+              seguro MIP acompanham o saldo devedor).{" "}
               <a
                 href="#como-calculamos"
                 className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
