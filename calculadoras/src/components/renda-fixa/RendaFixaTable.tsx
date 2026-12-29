@@ -20,9 +20,10 @@ export function RendaFixaTable({ result }: RendaFixaTableProps) {
         </h3>
         <p className="mt-0.5 text-xs text-slate-500">
           Valores estimados descontando IR regressivo, IOF (prazos menores que
-          30 dias) e inflação (IPCA). Convenção: 365 dias corridos / 252 dias
-          úteis (mês médio de 30,42 dias, sem feriados) e capitalização diária
-          do % do CDI (B3/ANBIMA).
+          30 dias) e inflação (IPCA). O Saldo Líquido Real é exibido em poder de
+          compra de hoje (Dia 0). Convenção: 365 dias corridos / 252 dias úteis
+          (mês médio de 30,42 dias, sem feriados) e capitalização diária do % do
+          CDI (B3/ANBIMA).
         </p>
       </div>
 
@@ -34,7 +35,7 @@ export function RendaFixaTable({ result }: RendaFixaTableProps) {
               <th className="px-3 py-3 text-right">Bruto</th>
               <th className="px-3 py-3 text-right">IOF / IR</th>
               <th className="px-3 py-3 text-right">Líquido Nominal</th>
-              <th className="px-3 py-3 text-right">Líquido Real (IPCA)</th>
+              <th className="px-3 py-3 text-right">Líquido Real (hoje)</th>
               <th className="px-4 py-3 text-right sm:px-5">Equivalência</th>
             </tr>
           </thead>

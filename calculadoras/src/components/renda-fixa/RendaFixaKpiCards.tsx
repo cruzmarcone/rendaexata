@@ -20,7 +20,7 @@ export function RendaFixaKpiCards({ result }: RendaFixaKpiCardsProps) {
       <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Saldo Líquido Real
+            Saldo Líquido Real (hoje)
           </span>
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
             <Wallet className="h-4 w-4" aria-hidden="true" />
@@ -30,7 +30,7 @@ export function RendaFixaKpiCards({ result }: RendaFixaKpiCardsProps) {
           {formatBRL(vencedor.saldoLiquidoReal)}
         </p>
         <p className="mt-1.5 text-xs text-slate-500 tabular-nums">
-          {vencedor.nome} · Nominal:{" "}
+          {vencedor.nome} em poder de compra de hoje · Nominal:{" "}
           <span className="font-medium text-slate-700">
             {formatBRL(vencedor.saldoLiquidoNominal)}
           </span>

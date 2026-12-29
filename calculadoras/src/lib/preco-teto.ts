@@ -283,12 +283,9 @@ export function simulatePrecoTeto(input: PrecoTetoInput): PrecoTetoResult {
       mes: 0,
       ano: 0,
       cotasInicioMes: cotas,
-      dividendosMes: cotas * dividendoMensalPorCota,
+      dividendosMes: 0,
       novasCotasTotal: 0,
-      novasCotasPorDividendos:
-        cotacaoAtual > 0
-          ? Math.floor((cotas * dividendoMensalPorCota + EPS) / cotacaoAtual)
-          : 0,
+      novasCotasPorDividendos: 0,
       cotasFimMes: cotas,
       caixaResidual: 0,
       totalAportado,
@@ -348,7 +345,7 @@ export function simulatePrecoTeto(input: PrecoTetoInput): PrecoTetoResult {
       (mesPontoVirada !== null ||
         cotacaoAtual <= 0 ||
         dividendoMensalPorCota <= 0 ||
-        (aporteMensal <= 0 && novasCotasTotal === 0 && caixaResidual < cotacaoAtual))
+        (aporteMensal <= 0 && cotas <= 0 && caixaResidual < cotacaoAtual))
     ) {
       break;
     }

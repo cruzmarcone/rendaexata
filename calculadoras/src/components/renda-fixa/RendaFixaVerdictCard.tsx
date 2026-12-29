@@ -142,7 +142,9 @@ export function RendaFixaVerdictCard({
             />
           )}
           <span>
-            <strong className="text-slate-800">Ganho real no período:</strong>{" "}
+            <strong className="text-slate-800">
+              Ganho real na data do resgate:
+            </strong>{" "}
             <strong
               className={
                 vencedor.ganhoRealAcimaIPCA >= 0
@@ -153,8 +155,9 @@ export function RendaFixaVerdictCard({
               {vencedor.ganhoRealAcimaIPCA >= 0 ? "+" : ""}
               {formatBRL(vencedor.ganhoRealAcimaIPCA)}
             </strong>{" "}
-            acima da inflação ({formatPercent(vencedor.taxaRealLiquidaAnual)}{" "}
-            a.a. real via equação de Fisher).
+            acima dos aportes corrigidos pelo IPCA (
+            {formatPercent(vencedor.taxaRealLiquidaAnual)} a.a. real via equação
+            de Fisher).
           </span>
         </div>
       </div>

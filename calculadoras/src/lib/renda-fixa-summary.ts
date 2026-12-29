@@ -9,6 +9,7 @@ export const RENDA_FIXA_URL = "https://rendaexata.com.br/comparador-renda-fixa/"
 
 export const RENDA_FIXA_LIMITATIONS = [
   "taxa de custódia da B3 no Tesouro Direto (0,20% a.a. sobre títulos públicos, com isenção até R$ 10 mil no Tesouro Selic)",
+  "prazo mínimo regulamentar de carência/vencimento de LCI e LCA (Resolução CMN), que na prática não permitem resgate em prazos curtos como 15 dias",
   "marcação a mercado em resgates antecipados de títulos prefixados e Tesouro IPCA+",
   "variação futura da taxa Selic/CDI e da inflação (IPCA) ao longo do prazo",
   "risco de crédito do emissor e regras de cobertura do FGC (até R$ 250 mil por CPF e instituição)",

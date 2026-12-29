@@ -116,6 +116,32 @@ describe("simulatePrecoTeto", () => {
     expect(res.precoTetoBazin).toBeNull();
   });
 
+  it("encontra o ponto de virada mesmo com aporteMensal = 0 e prazo curto quando há cotas iniciais", () => {
+    // 20 cotas * R$ 0,90/mês = R$ 18/mês; no mês 12 ainda não há nova cota em todo mês,
+    // mas apenas reinvestindo dividendos a carteira continua crescendo até o Magic Number (112 cotas).
+    const res = simulatePrecoTeto({
+      ...DEFAULT_FII_PRESET,
+      cotasIniciais: 20,
+      aporteMensal: 0,
+      prazoMeses: 12,
+    });
+    expect(res.mesPontoVirada).not.toBeNull();
+    expect(res.mesPontoVirada!).toBeGreaterThan(12);
+    expect(res.pontoViradaDentroDoPrazo).toBe(false);
+  });
+
+  it("mantém Mês 0 com dividendosMes = 0 para que a soma do CSV bata com dividendosAcumuladosFinal", () => {
+    const res = simulatePrecoTeto(DEFAULT_PRECO_TETO_INPUT);
+    expect(res.seriesMensal[0].dividendosMes).toBe(0);
+    expect(res.seriesMensal[0].novasCotasPorDividendos).toBe(0);
+
+    const somaMensal = res.seriesMensal.reduce(
+      (sum, row) => sum + row.dividendosMes,
+      0
+    );
+    expect(somaMensal).toBeCloseTo(res.dividendosAcumuladosFinal, 6);
+  });
+
   it("gera resumo textual e CSV válidos", () => {
     const res = simulatePrecoTeto(DEFAULT_PRECO_TETO_INPUT);
     const summary = buildPrecoTetoSummary(

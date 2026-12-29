@@ -50,7 +50,12 @@ export function PrecoTetoChart({ input, result }: PrecoTetoChartProps) {
         points.push({
           mes: row.mes,
           label: row.mes === 0 ? "Hoje" : `Ano ${years}`,
-          dividendosMes: Math.round(row.dividendosMes * 100) / 100,
+          dividendosMes:
+            Math.round(
+              (row.mes === 0
+                ? result.rendaPassivaMensalInicial
+                : row.dividendosMes) * 100
+            ) / 100,
           patrimonioTotal: Math.round(row.patrimonioTotal),
           totalAportado: Math.round(row.totalAportado),
           cotasFimMes: row.cotasFimMes,
@@ -58,7 +63,7 @@ export function PrecoTetoChart({ input, result }: PrecoTetoChartProps) {
       }
     }
     return points;
-  }, [result.seriesMensal, result.mesPontoVirada]);
+  }, [result.seriesMensal, result.mesPontoVirada, result.rendaPassivaMensalInicial]);
 
   return (
     <section
